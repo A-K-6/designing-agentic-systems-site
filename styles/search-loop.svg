@@ -1,25 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="234" viewBox="0 0 460 234" role="img" aria-labelledby="title description">
-  <title id="title">How the carrier’s reply changes the next lookup</title>
-  <desc id="description">To get a traveler and bicycle to the island by six, the search agent checks East Quay. The carrier reports a full rack. The agent then checks West Quay.</desc>
-  <rect width="460" height="234" rx="8" fill="#eef3ef"/>
-  <g font-family="DejaVu Sans, sans-serif" font-size="17" fill="#202e34">
-    <text x="21" y="30" fill="#12645f" font-weight="bold">Goal</text>
-    <text x="83" y="30">Arrive by six with a bike</text>
-    <path d="M75 41v20m-5-6 5 6 5-6" fill="none" stroke="#12645f" stroke-width="2"/>
-    <g text-anchor="middle">
-      <text x="75" y="83" font-weight="bold">Search agent</text>
-      <text x="386" y="83" font-weight="bold">Carrier</text>
-      <path d="M75 93v125M386 93v125" stroke="#98b4ac" stroke-width="1.5" stroke-dasharray="3 4"/>
-      <g fill="#12645f">
-        <text x="230" y="113">Check East Quay</text>
-        <text x="230" y="201">Check West Quay</text>
-        <circle cx="75" cy="122" r="4"/>
-        <circle cx="75" cy="210" r="4"/>
-      </g>
-      <path d="M75 122h309l-8-6m8 6-8 6M75 210h309l-8-6m8 6-8 6" fill="none" stroke="#12645f" stroke-width="2"/>
-      <text x="230" y="157" fill="#a34426">Bicycle rack full</text>
-      <circle cx="386" cy="166" r="4" fill="#a34426"/>
-      <path d="M386 166H77l8-6m-8 6 8 6" fill="none" stroke="#a34426" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="228" viewBox="0 0 460 228" role="img" aria-labelledby="title description">
+  <title id="title">How the first result changes the search</title>
+  <desc id="description">Check the 9 AM flight. If a seat is available, stop and recommend 9 AM. If the flight is full, continue and check 3 PM.</desc>
+  <rect width="460" height="228" rx="8" fill="#eef3ef"/>
+  <g fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M230 61v13q0 8-8 8h-97q-7 0-7 7v4m0 32v13m-6-6 6 6 6-6" stroke="#12645f"/>
+    <path d="M230 74q0 8 8 8h97q7 0 7 7v4m0 32v13m-6-6 6 6 6-6" stroke="#a34426"/>
+  </g>
+  <rect x="101" y="16" width="258" height="45" rx="6" fill="#12645f"/>
+  <rect x="14" y="148" width="208" height="66" rx="6" stroke="#86aea3" fill="#fcfbf7"/>
+  <rect x="238" y="148" width="208" height="66" rx="6" stroke="#86aea3" fill="#fcfbf7"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#202e34">
+    <text x="230" y="45" font-weight="bold" fill="#fff">Check the 9 AM flight</text>
+    <text x="118" y="116" fill="#12645f">Seat available</text>
+    <text x="342" y="116" fill="#983d24">Flight full</text>
+    <g font-weight="bold" fill="#12645f">
+      <text x="118" y="174">Stop</text>
+      <text x="342" y="174">Continue</text>
     </g>
+    <text x="118" y="199">Recommend 9 AM</text>
+    <text x="342" y="199">Check 3 PM</text>
   </g>
 </svg>

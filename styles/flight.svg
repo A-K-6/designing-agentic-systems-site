@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 116" fill="none" stroke="#1b6661" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
+  <title id="title">A plane taking off in the morning</title>
+  <circle cx="145" cy="45" r="32" fill="#e28053" stroke="none"/>
+  <g stroke-width="1.8" opacity=".66">
+    <path d="M5 80h34m-25 8h47m-24 8h11m18 7h24M152 87h16m6 0h19m-66 8h43m-58 8h31"/>
+    <path d="M11 30h9a8 8 0 0 1 11-7 11 11 0 0 1 21-1 8 8 0 0 1 10 8h7M24 36h17m6 0h6M175 69h6a8 8 0 0 1 15-3 5 5 0 0 1 6 3h4"/>
+  </g>
+  <g transform="rotate(-14 102 57)" fill="#fdfbf4">
+    <path d="M99 48 69 14h12l55 34z" fill="#bedbd1"/>
+    <path d="M33 53 22 28h10l23 22 101 -1q12 0 19 7l7 5q5 7-14 8l-85 1q-36 0-53-10l-6-4z"/>
+    <path d="M31 57 16 48h11l24 9z" fill="#bedbd1"/>
+    <path d="M77 67h68m4 0h12" stroke="#db794e"/>
+    <path d="M97 63 64 101h15l56-38" fill="#fdfbf4"/>
+    <path d="m69 95 11-1 9-6" stroke="#db794e" stroke-width="3"/>
+    <path d="M159 53h10l6 5h-16z" fill="#1b6661" stroke-width="1"/>
+    <path d="M64 57h1m9 0h1m9 0h1m9 0h1m9 0h1m9 0h1m9 0h1m9 0h1m9 0h1" stroke-width="4.3"/>
+  </g>
+</svg>
