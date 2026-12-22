@@ -325,6 +325,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What Makes an Agentic System Good?</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-when-should-an-agent-ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">When Should an Agent Ask?</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -685,6 +691,7 @@ if (sectionLinks.length) {
 
 // Preserve table headers for readers when the rows stack on small screens.
 for (const table of document.querySelectorAll("main table")) {
+  if (table.closest(".compact-tables")) continue;
   if (table.tHead?.rows.length !== 1 || table.tBodies.length !== 1 ||
       table.querySelector("[colspan], [rowspan]")) continue;
   const headers = table.tHead.rows[0].cells;

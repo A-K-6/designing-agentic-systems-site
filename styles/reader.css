@@ -36,7 +36,7 @@
     --wash: #1d3134;
   }
   .quarto-dark #title-block-header::after { filter: brightness(1.7) saturate(.8); }
-  .quarto-dark main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"]) { filter: invert(1) hue-rotate(180deg); }
+  .quarto-dark main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"]) { filter: invert(1) hue-rotate(180deg); }
 }
 body { background-color: var(--paper); color: var(--ink); }
 a { text-underline-offset: .15em; }
@@ -96,7 +96,7 @@ main h2 {
 main h3 { font-size: 1.24em; line-height: 1.3; margin-top: 1.9rem; }
 main p, main li { text-wrap: pretty; }
 main p { margin-bottom: 1.05em; }
-main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"]) { display: block; margin: 1.5em auto; }
+main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"]) { display: block; margin: 1.5em auto; }
 main li + li { margin-top: .52em; }
 main strong { font-weight: 660; }
 main > header + p, #about-this-book > h1 + p {
@@ -210,8 +210,12 @@ main table.table > :is(thead,tbody) > tr > * {
   overflow-wrap: anywhere;
 }
 main table.table > thead > tr > th { color: var(--teal); background: var(--wash); vertical-align: top; }
+main .compact-tables .table :is(th,td):not(:first-child) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 
-/* The two radio buttons work even with scripting disabled. */
+/* Radio exercises work even with scripting disabled. */
 .exercise {
   border: 1px solid var(--line); background: var(--wash);
   padding: 1.15rem 1.35rem; margin: .4rem 0 1.5rem;
@@ -256,7 +260,10 @@ main table.table > thead > tr > th { color: var(--teal); background: var(--wash)
     .exercise-summary, .flight-search:has(#seat-full:checked) .if-available,
     .flight-search:has(#seat-available:checked) .if-full,
     .ten-searches:has(#late-ten:checked) .ninth-late,
-    .ten-searches:has(#late-nine:checked) .tenth-late { display: none; }
+    .ten-searches:has(#late-nine:checked) .tenth-late,
+    .ask-traveler:not(:has(#morning-two:checked)) .two-seats,
+    .ask-traveler:not(:has(#morning-one:checked)) .one-seat,
+    .ask-traveler:not(:has(#morning-none:checked)) .no-seats { display: none; }
   }
 }
 
@@ -312,6 +319,12 @@ main table.table > thead > tr > th { color: var(--teal); background: var(--wash)
   .checks { grid-row: 2; grid-column: 1 / -1; }
   main table.table { font-size: .87rem; line-height: 1.4; }
   main table.table > :is(thead,tbody) > tr > * { padding: .65em .4em; }
+  main .compact-tables table.table { font: .9rem/1.35 var(--serif); }
+  main .compact-tables table.table > :is(thead,tbody) > tr > * {
+    overflow-wrap: normal;
+    padding: .6em .24em;
+  }
+  main .compact-tables table.table colgroup { display: none; }
   main h1.title .chapter-title { font-size: clamp(1.75rem, 8.35vw, 2.6rem); }
   main h1.title .quarto-section-identifier { padding-right: 22%; }
   #title-block-header:has(.chapter-number)::after { width: 20%; }
@@ -326,6 +339,8 @@ main table.table > thead > tr > th { color: var(--teal); background: var(--wash)
 @media (max-width: 365px) {
   main h1.title .quarto-section-identifier { padding-right: 0; }
   #title-block-header:has(.chapter-number)::after { display: none; }
+  main .compact-tables table.table { font-size: .79rem; }
+  .ask-traveler label { padding-inline: .35rem; font-size: .79rem; text-align: center; }
 }
 @media screen and (max-width: 540px) {
   main .table.stacked :is(colgroup,thead) {

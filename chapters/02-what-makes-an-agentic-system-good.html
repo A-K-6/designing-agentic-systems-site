@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../chapters/03-when-should-an-agent-ask.html" rel="next">
 <link href="../chapters/01-what-is-an-agent.html" rel="prev">
 <script src="../reader.js" defer></script>
 
@@ -322,6 +323,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="../chapters/02-what-makes-an-agentic-system-good.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What Makes an Agentic System Good?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-when-should-an-agent-ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">When Should an Agent Ask?</span></span></a>
   </div>
 </li>
     </ul>
@@ -650,6 +657,7 @@ if (sectionLinks.length) {
 
 // Preserve table headers for readers when the rows stack on small screens.
 for (const table of document.querySelectorAll("main table")) {
+  if (table.closest(".compact-tables")) continue;
   if (table.tHead?.rows.length !== 1 || table.tBodies.length !== 1 ||
       table.querySelector("[colspan], [rowspan]")) continue;
   const headers = table.tHead.rows[0].cells;
@@ -1198,6 +1206,9 @@ for (const link of document.querySelectorAll(".footnote-ref")) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../chapters/03-when-should-an-agent-ask.html" class="pagination-link" aria-label="When Should an Agent Ask?">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">When Should an Agent Ask?</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
