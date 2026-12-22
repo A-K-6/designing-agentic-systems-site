@@ -384,7 +384,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="who-is-waiting" class="level2">
 <h2 class="anchored" data-anchor-id="who-is-waiting">Who is waiting?</h2>
 <p>Remember the approval buttons at the end of Chapter 1? Let’s try the second assistant with and without them. Both times it finds that 9&nbsp;AM is full and then checks 3&nbsp;PM.</p>
-<p>We’ll use made-up times. Each check makes one API call to the airline’s software and takes 4 seconds. Showing the answer takes 1 more second.</p>
+<p>Assume each availability check takes 4 seconds and the app needs 1 more second to show the answer.</p>
 <ul>
 <li><strong>Start searching.</strong> Your request gives the app permission to search. Two checks and the reply take <strong>9 seconds</strong>.</li>
 <li><strong>Ask before each check.</strong> It takes you 8 seconds to notice each question, read it and approve the check. That adds 16 seconds. You get the answer after <strong>25 seconds</strong>.</li>
@@ -420,9 +420,10 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="two-ways-to-meet-the-deadline" class="level3">
 <h3 class="anchored" data-anchor-id="two-ways-to-meet-the-deadline">Two ways to meet the deadline</h3>
-<p>I’d keep the engineer’s suggestion under <em>ideas to try</em>. So far our checks have been <strong>sequential</strong>. One finishes before the next starts. Starting both at once, <strong>in parallel</strong>, is a <strong>tactic</strong> for reducing the wait. Removing the two extra approvals is another.</p>
-<p>A <strong>pattern</strong> describes a way to organize work that we can use again. In the <em>Scatter-Gather</em> pattern, one part of a system sends work to several others and combines their results.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Here we could start a morning search and an afternoon search together.</p>
-<p>The pattern leaves a decision for us. If we hear first that 9&nbsp;AM has a seat, we can answer right away. If we hear first that 3&nbsp;PM has a seat, your preference gives us a reason to wait for the morning result.</p>
+<p>We have two <strong>tactics</strong> for reducing latency. Running both checks in parallel can waste an API call. Skipping the extra approvals can let a mistake go unnoticed.</p>
+<p>One <strong>pattern</strong> for parallel checks is <em>Scatter-Gather</em>. A coordinator starts both searches and combines the results.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>What should the coordinator wait for? Suppose the first reply confirms a seat. If it’s on the 9&nbsp;AM flight, we can answer immediately. If it’s on the 3&nbsp;PM flight, we still need the morning result to know whether we can offer you your first choice.</p>
+<p>In Chapter 1, stopping early saved an API call. Here it can save time, but both requests have already gone out.</p>
 <p>Suppose the airline charges 1 cent per API call. We run 100 independent tests. In 80 tests the 9&nbsp;AM flight has a seat. In the other 20, only the 3&nbsp;PM flight has a seat.</p>
 <ul>
 <li><strong>Check the morning first.</strong> Make 100 morning calls and 20 afternoon calls. Total cost is $1.20.</li>

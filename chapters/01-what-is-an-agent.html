@@ -377,12 +377,11 @@ ul.task-list li input[type="checkbox"] {
 <blockquote class="blockquote">
 <p>I recommend the 9&nbsp;AM flight. It has a seat available.</p>
 </blockquote>
-<p>Two teams built different assistants. Both give you exactly this answer.</p>
+<p>Two teams built assistants that give you exactly this answer.</p>
 <p>In our example, the app knows which city you’re flying from. You need one seat. There are only two flights tomorrow, one at <strong>9&nbsp;AM</strong> and one at <strong>3&nbsp;PM</strong>. Both have seats available.</p>
-<p>To check a flight, the app sends a request to the airline’s software. We’ll call this an <strong>API call</strong>. Checking both flights takes two calls.</p>
-<p><strong>The first assistant</strong> always checks the morning flight, then the afternoon flight. Once it has both results, it picks the morning flight if it has a seat.</p>
-<p><strong>The second assistant</strong> checks the morning first. It finds a seat at 9&nbsp;AM and stops.</p>
-<p>Both assistants use the same search tool and a large language model (LLM). The first uses the model to write the reply. The second also lets the model decide whether to keep searching.</p>
+<p>Both teams use the same language model and the same airline API. The API returns seat availability for one flight per request.</p>
+<p><strong>The first assistant</strong> always checks 9&nbsp;AM, then 3&nbsp;PM. The application code selects the morning flight whenever it has a seat. The model writes the reply.</p>
+<p><strong>The second assistant</strong> also starts with 9&nbsp;AM. Here the model decides whether to keep searching. It sees an available seat and stops.</p>
 <p>What changes if the 9&nbsp;AM flight is full? The 3&nbsp;PM flight still has a seat.</p>
 <fieldset class="exercise flight-search">
   <legend>Is there a seat at 9 AM?</legend>
@@ -441,9 +440,9 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="a-way-to-design-an-llm-application" class="level3">
 <h3 class="anchored" data-anchor-id="a-way-to-design-an-llm-application">A way to design an LLM application</h3>
-<p>Suppose a model reads your question and sends it to one of two services. One checks flights. The other answers questions about luggage. The service replies directly to you. The model never sees the result.</p>
-<p>Engineers call this a <strong>router</strong>. A router chooses where a request goes.</p>
-<p>Hugging Face gives this router a small degree of agency because the model makes a choice.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Anthropic uses <em>agentic systems</em> for a broader group of applications.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> It describes routing as a <em>workflow</em>, a sequence of steps the developer defines.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> It uses <em>agent</em> for systems where the model directs the work and chooses how to use tools.</p>
+<p>Suppose an LLM routes your question to a flight search service or a luggage guide. The chosen service replies directly to you. The model never sees the result.</p>
+<p>Is that one routing decision enough to make the model an agent?</p>
+<p>Hugging Face gives this router a small degree of agency because the model makes a choice.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Anthropic includes both workflows and agents under <em>agentic systems</em>.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> It classifies routing as a <em>workflow</em><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> and uses <em>agent</em> for systems where the model directs the work and chooses how to use tools.</p>
 <p>These authors are asking different questions. How much does the model control? How is the application organized? We need to say which question we mean before we can use the answer in a design.</p>
 </section>
 </section>
@@ -453,15 +452,15 @@ ul.task-list li input[type="checkbox"] {
 <div class="definition">
 <p>A system acts as an agent for a task when it can use the result of one action to decide what to do next. It can choose another step toward the goal or decide to stop.</p>
 </div>
-<p>Here the task is to <strong>search for a flight</strong>. The second assistant can use the morning result to decide whether to check the afternoon. The first assistant can change its recommendation, but it always runs both checks.</p>
-<p>Engineers call this use of a result to guide the next action <strong>feedback</strong>. When the result comes back to the part that makes the decision, we have a <em>closed loop</em>.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>Here the task is to <strong>search for a flight</strong>. In both designs the morning result can change the recommendation. Only the second closes a feedback loop around the search.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> The model sees the result <em>while it can still decide to stop</em>.</p>
 <p><img src="../styles/search-loop.svg" class="img-fluid" alt="The agent checks the 9 AM flight. If a seat is available, it stops and recommends 9 AM. If the flight is full, it checks 3 PM."></p>
 <p>A search counts as an action here. It changes what the assistant can learn without changing a booking. In <em>ReAct</em>, Yao and colleagues show a system using one search result to choose what to search for next.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
-<p>Here’s a test for a design review. Keep the request the same and change one result. Can that change which call happens next, or whether another call happens at all? Then follow the result through the code. Find the part that makes the choice and the part that can block it.</p>
+<p>Now change just the API contract. Suppose the airline always returns both flights in one response. The assistant still chooses which flight to recommend. <strong>There’s no second call to skip.</strong></p>
+<p>In a design review, keep the user’s request fixed and change one result. Can that change which call runs next, or whether another call runs at all? Follow the result through the code to find who makes that choice and who can block it.</p>
 </section>
 <section id="does-a-rule-count" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="does-a-rule-count">Does a rule count?</h2>
-<p>Let’s replace the model’s search decision with a rule.</p>
+<p>Go back to one flight per request. Let’s replace the model’s search decision with a rule.</p>
 <blockquote class="blockquote">
 <p>If the morning flight has a seat, stop. If it’s full, check the afternoon flight.</p>
 </blockquote>
@@ -513,7 +512,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Would I label that program “agent” on a diagram? Probably not. “Finds the first working server” tells the next engineer more. I’d use <em>agent</em> when it helps us notice a decision someone has given the software.</p>
 
 <div class="no-row-height column-margin column-container"><div class="">
-<p>A network client can decide to repeat a failed call. That gives it control over retries. The travel assistant still decides whether to search for a different flight. A system can have several decisions like these, each with a different owner.</p>
+<p>If the HTTP client retries a request, the controller may see one tool call while the airline receives two requests. Who decides whether to retry? Who decides whether to try a different flight?</p>
 </div></div></section>
 <section id="what-changes-in-the-design" class="level2">
 <h2 class="anchored" data-anchor-id="what-changes-in-the-design">What changes in the design?</h2>
@@ -526,12 +525,12 @@ ul.task-list li input[type="checkbox"] {
 <p>I <strong>need</strong> a morning flight.</p>
 </blockquote>
 <p>In the second case, you can only fly in the morning. If the 9&nbsp;AM flight is full, checking 3&nbsp;PM won’t help you.</p>
-<p>Now suppose the app allows at most <strong>two API calls</strong> for each search. The airline might give us <strong>no answer</strong> about the morning flight. That’s different from saying it’s full. With one call left, would you check the afternoon or try the morning again?</p>
-<p>I’d let the part that directs the search, the <strong>controller</strong>, choose one check at a time. Give it your requirement and a clear result from the airline. A seat is available, the flight is full, or we don’t know yet.</p>
+<p>Now suppose the app allows at most <strong>two requests to the airline per search</strong>, including retries. The first request times out. That’s different from learning the flight is full. With one call left, would you check the afternoon or try the morning again?</p>
+<p>I’d let the search controller decide how to use the remaining call. It needs your requirement and a result that distinguishes <strong>available</strong>, <strong>full</strong> and <strong>unknown</strong>.</p>
 <p>I’d use a rule to choose the next check. A model could help interpret requests such as “Morning would be nice” or “I have to leave before noon.” If the wording is unclear and the choice matters, the assistant can ask you.</p>
 <section id="a-test-that-can-tell-the-designs-apart" class="level3">
 <h3 class="anchored" data-anchor-id="a-test-that-can-tell-the-designs-apart">A test that can tell the designs apart</h3>
-<p>In this example we can safely repeat a check for seats. The app gives the controller no way to book a ticket. Here’s how I’d test the two-call design.</p>
+<p>In these tests, the controller owns retries. It can check seats, but it has no booking tool.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -578,7 +577,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>In the last test, make the controller try a third call. Check how many calls actually reach the airline. If the controller stops on its own, we still don’t know whether the app enforces the limit.</p>
+<p>Now let the HTTP client retry the first timeout automatically. Look at the third test. The client can spend both calls on 9&nbsp;AM before the controller gets a chance to check 3&nbsp;PM.</p>
+<p>I’d leave retries to the controller and enforce the limit in the HTTP client, just before each request goes out. Test those decisions separately. Does the controller choose 3&nbsp;PM after the timeout? If we force a third attempt, does the client block it, even when a retry used up the second call?</p>
 <p>We could run these tests for our fictional app with either a rule or a model in charge.</p>
 </section>
 </section>
