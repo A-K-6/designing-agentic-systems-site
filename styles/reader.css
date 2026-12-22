@@ -36,7 +36,7 @@
     --wash: #1d3134;
   }
   .quarto-dark #title-block-header::after { filter: brightness(1.7) saturate(.8); }
-  .quarto-dark main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"]) { filter: invert(1) hue-rotate(180deg); }
+  .quarto-dark main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"], [src$="/one-hold.svg"]) { filter: invert(1) hue-rotate(180deg); }
 }
 body { background-color: var(--paper); color: var(--ink); }
 a { text-underline-offset: .15em; }
@@ -96,7 +96,7 @@ main h2 {
 main h3 { font-size: 1.24em; line-height: 1.3; margin-top: 1.9rem; }
 main p, main li { text-wrap: pretty; }
 main p { margin-bottom: 1.05em; }
-main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"]) { display: block; margin: 1.5em auto; }
+main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"], [src$="/one-hold.svg"]) { display: block; margin: 1.5em auto; }
 main li + li { margin-top: .52em; }
 main strong { font-weight: 660; }
 main > header + p, #about-this-book > h1 + p {
@@ -263,7 +263,10 @@ main .compact-tables .table :is(th,td):not(:first-child) {
     .ten-searches:has(#late-nine:checked) .tenth-late,
     .ask-traveler:not(:has(#morning-two:checked)) .two-seats,
     .ask-traveler:not(:has(#morning-one:checked)) .one-seat,
-    .ask-traveler:not(:has(#morning-none:checked)) .no-seats { display: none; }
+    .ask-traveler:not(:has(#morning-none:checked)) .no-seats,
+    .one-hold:not(:has(#hold-wait:checked)) .wait-result,
+    .one-hold:not(:has(#hold-retry:checked)) .retry-result,
+    .one-hold:not(:has(#hold-switch:checked)) .switch-result { display: none; }
   }
 }
 
@@ -340,7 +343,7 @@ main .compact-tables .table :is(th,td):not(:first-child) {
   main h1.title .quarto-section-identifier { padding-right: 0; }
   #title-block-header:has(.chapter-number)::after { display: none; }
   main .compact-tables table.table { font-size: .79rem; }
-  .ask-traveler label { padding-inline: .35rem; font-size: .79rem; text-align: center; }
+  :is(.ask-traveler, .one-hold) label { padding-inline: .35rem; font-size: .79rem; text-align: center; }
 }
 @media screen and (max-width: 540px) {
   main .table.stacked :is(colgroup,thead) {
