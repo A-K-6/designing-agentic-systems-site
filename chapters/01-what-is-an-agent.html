@@ -331,8 +331,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#three-ways-to-use-the-word" id="toc-three-ways-to-use-the-word" class="nav-link active" data-scroll-target="#three-ways-to-use-the-word">Three ways to use the word</a></li>
   <li><a href="#a-working-definition-for-this-book" id="toc-a-working-definition-for-this-book" class="nav-link" data-scroll-target="#a-working-definition-for-this-book">A working definition for this book</a></li>
   <li><a href="#try-to-break-the-definition" id="toc-try-to-break-the-definition" class="nav-link" data-scroll-target="#try-to-break-the-definition">Try to break the definition</a></li>
-  <li><a href="#is-agency-a-spectrum" id="toc-is-agency-a-spectrum" class="nav-link" data-scroll-target="#is-agency-a-spectrum">Is agency a spectrum?</a></li>
   <li><a href="#what-changes-in-the-design" id="toc-what-changes-in-the-design" class="nav-link" data-scroll-target="#what-changes-in-the-design">What changes in the design?</a></li>
+  <li><a href="#the-cheapest-crossing" id="toc-the-cheapest-crossing" class="nav-link" data-scroll-target="#the-cheapest-crossing">The cheapest crossing</a></li>
+  <li><a href="#is-agency-a-spectrum" id="toc-is-agency-a-spectrum" class="nav-link" data-scroll-target="#is-agency-a-spectrum">Is agency a spectrum?</a></li>
   <li><a href="#for-discussion" id="toc-for-discussion" class="nav-link" data-scroll-target="#for-discussion">For discussion</a></li>
   </ul>
 </nav>
@@ -396,36 +397,45 @@ ul.task-list li input[type="checkbox"] {
 <div class="ferry-summary">
 <p>When the East Quay rack is full, both assistants check East and West. When East has space, the first assistant still checks both quays. The second can stop after East.</p>
 </div>
+<p>We can see <em>whether</em> West gets checked. A list of calls alone can’t tell us <em>who decided</em>. A rule, a model and a traveler tapping a screen could all produce the same two lookups.</p>
+<p>Suppose we reuse the part of the second assistant that suggests where to look next. When East reports a full rack, it gives us three words.</p>
+<blockquote class="blockquote">
+<p>Check West Quay.</p>
+</blockquote>
+<p>In one version, those words appear on a map. You can pick any quay and run a search yourself. Slip the phone into your pocket and the search waits.</p>
+<p>In the other, the application looks up West Quay for you. The result goes back to the assistant, which decides whether to keep looking. By the time you take out your phone, you have a recommendation.</p>
+<p>The same code suggested West in both versions. What changed was where its answer went. In the first you direct the search. In the second you’ve delegated it to the software.</p>
 <section id="three-ways-to-use-the-word" class="level2">
 <h2 class="anchored" data-anchor-id="three-ways-to-use-the-word">Three ways to use the word</h2>
 <section id="an-agent-as-a-way-to-describe-behavior" class="level3">
 <h3 class="anchored" data-anchor-id="an-agent-as-a-way-to-describe-behavior">An agent as a way to describe behavior</h3>
-<p>Russell and Norvig start with something that perceives an environment and acts on it. Their <em>agent function</em> describes which action follows each possible history of observations. The program that implements the function is a separate matter. They even allow us to describe a calculator this way, then ask how much that description helps.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<p>Both ferry assistants fit. Each receives a request, observes information about sailings and acts by giving advice. This view gives us a good vocabulary for specifying behavior. It leaves the teams free to design very different internals.</p>
+<p>Russell and Norvig start with something that perceives an environment and acts on it. Their <em>agent function</em> describes which action follows each possible history of observations. Different programs can implement the same function. We could even describe a pocket calculator as an agent, though the authors doubt we’d learn much about calculators that way.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Both ferry assistants fit. Each receives a request, observes information about sailings and acts by giving advice. This view gives us a vocabulary for specifying behavior while leaving the teams free to design very different internals.</p>
 </section>
 <section id="an-agent-as-a-continuing-participant" class="level3">
 <h3 class="anchored" data-anchor-id="an-agent-as-a-continuing-participant">An agent as a continuing participant</h3>
 <p>Franklin and Graesser put more weight on time. An autonomous agent pursues a goal in an environment where its actions can affect what it senses next. A designer can supply that goal. A thermostat qualifies. Turning the heat on changes the temperature the thermostat will later measure.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-<p>Consider a less familiar example. In Rodney Brooks’s account of the robot Herbert, you could hand it a soda can. Breaking a beam between its fingers triggered a grasp. The arm retracted, and the distance between the fingers determined which navigation rules took effect. Herbert could behave as if it had planned a route home without building a map or planning a path.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>In Rodney Brooks’s account of the robot Herbert, you could hand it a soda can. Breaking a beam between its fingers triggered a grasp. The arm retracted, and the distance between the fingers determined which navigation rules took effect. Herbert could behave as if it had planned a route home without building a map or planning a path.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 <p>Herbert didn’t have to be the one who found the can. What mattered was what its fingers sensed now. That gives us a useful test for software, too. If someone else completes part of the task halfway through, can the system notice and skip that step?</p>
 </section>
 <section id="an-agent-as-a-way-to-organize-an-llm-application" class="level3">
 <h3 class="anchored" data-anchor-id="an-agent-as-a-way-to-organize-an-llm-application">An agent as a way to organize an LLM application</h3>
 <p>Now shrink the ferry assistant to a router. A model reads a question and chooses between the timetable service and the baggage guide. The chosen service answers. The model never sees the result.</p>
 <p>Hugging Face’s agency table<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> gives this router a small degree of agency because the model controls a branch. Anthropic’s “Building effective agents”<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> uses <em>agentic systems</em> as an umbrella, calls routing a workflow<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> and reserves <em>agent</em> for cases where the model directs the process and tool use.</p>
-<p>These descriptions can coexist. One tells us how much influence the model has. The other tells us how the application organizes the work. Neither settles what we should call Herbert.</p>
+<p>One account measures the model’s influence. The other describes how an application organizes the work. Neither settles what we should call Herbert.</p>
 </section>
 </section>
 <section id="a-working-definition-for-this-book" class="level2">
 <h2 class="anchored" data-anchor-id="a-working-definition-for-this-book">A working definition for this book</h2>
+<p><em>Agent</em> names a role that software can play. To decide whether the word fits, we have to say which task we mean.</p>
 <div class="definition">
-<p>An agent is a system that can pursue a goal across successive actions, using what it observes after one action to choose the next or to stop.</p>
+<p>A system acts as an agent for a task when it can use the result of one action to choose the next step toward a goal or decide to stop.</p>
 </div>
-<p>The important word is <em>can</em>. A successful search might finish on the first attempt. The test is whether a different observation could make the system take another step toward the same goal without someone having to direct that step. Merely changing the wording or ranking of the final answer doesn’t meet that test.</p>
-<p>We’re borrowing the idea of closed-loop control from feedback engineering.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> The observation feeds back into the decision that determines the next action. Which loop matters depends on the task.</p>
-<p>For a search, a lookup counts as an action because it changes what the system can learn next. Yao and colleagues illustrate this in <em>ReAct</em>, Figure 1 and §3.1,<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> where a system can search, inspect what it found and choose a follow-up lookup before answering.</p>
-<p>Back at East Quay, a free bicycle space changes the first assistant’s answer. It still checks West. The second assistant can take that same observation and end the search early. I’d call the second assistant a search agent. The model is one part of it. The program that runs searches and returns observations matters just as much.</p>
-<p>This definition has a cost. A program that chooses a single consequential action and never gets another observation falls outside it. A thermostat fits. That makes <em>agent</em> a poor shorthand for intelligence, importance or risk.</p>
+<p>For the task of searching, I’d call the second assistant an agent. The model suggests a lookup, the application runs it and the result feeds back into the next decision. We’re borrowing the idea of <em>closed-loop control</em> from engineering.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p><img src="../styles/search-loop.svg" class="img-fluid" alt="The traveler needs to arrive by six with a bike. The search agent checks East Quay. The carrier reports a full rack, so the agent checks West Quay next."></p>
+<p>A lookup counts as an action here. It changes what the assistant can learn. In <em>ReAct</em>, Yao and colleagues show a system reading a search result and using it to choose what to search for next.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>Here’s the test I’d use in a design review. Hold the request fixed. Change one lookup result. Can that change which lookup runs next, or whether another runs at all? If so, follow the result through the application to find who makes that choice and who can block it.</p>
+<p>The first assistant can change its recommendation. It still checks both quays every time.</p>
 </section>
 <section id="try-to-break-the-definition" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="try-to-break-the-definition">Try to break the definition</h2>
@@ -454,13 +464,13 @@ ul.task-list li input[type="checkbox"] {
 <td>A router with one delegated decision.</td>
 </tr>
 <tr class="odd">
-<td>A planner that searches for a crossing</td>
-<td>It can revise its plan when bicycle space runs out.</td>
+<td>A planner that runs a search for a crossing</td>
+<td>It can revise its plan and check another pier when bicycle space runs out.</td>
 <td>An agent for the search.</td>
 </tr>
 <tr class="even">
 <td>A service that follows up on unresolved travel problems</td>
-<td>It monitors open cases, contacts travelers and carriers, checks replies and adapts until the issue is resolved.</td>
+<td>It contacts travelers and carriers, checks replies and adapts until the issue is resolved.</td>
 <td>An agent working across time.</td>
 </tr>
 <tr class="odd">
@@ -475,29 +485,19 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>The last row is the awkward one. A developer can specify every branch in advance. The rules fix the response to each observation. The observations determine which search runs. I’d describe this as a <em>workflow</em> when explaining its implementation and a <em>search agent</em> when explaining who controls the search.</p>
+<p>One line of code could turn the first team’s search into the last row of the table. Skip West whenever East works. A program that tries servers in order and returns the first healthy one follows the same rule. If deciding when to stop is enough for the ferry, it’s enough for the server search too.</p>
+<p>I’d count both. A developer can specify every branch in advance and still leave the running system in control of which lookup happens next. <em>Workflow</em> describes how the developer organized the code. <em>Agent</em> describes the role that code plays in the search. A rule and a model with the same control and behavior have the same agency over this task.</p>
 
 <div class="no-row-height column-margin column-container"><div class="">
-<p>Scope matters too. A network client might retry a failed lookup. It controls whether to try the same request again. It has no say over whether to investigate a different harbor. Give the same diagram to the networking team and the travel team, and they may reasonably point to different decisions.</p>
-</div></div></section>
-<section id="is-agency-a-spectrum" class="level2">
-<h2 class="anchored" data-anchor-id="is-agency-a-spectrum">Is agency a spectrum?</h2>
-<p>Only if we say what varies. Keep the ferry task, tools and permissions fixed. First let the model choose where to start. Then let it choose where to look next. Finally, let it decide when the search is complete. Each change gives it more control over the procedure. That comparison is useful.</p>
-<p>Now compare two other designs.</p>
-<ul>
-<li>A research assistant can investigate any number of routes and ask follow-up questions. It can only recommend a ticket.</li>
-<li>A standing order buys the first available bicycle ticket on one specified crossing, up to a price the traveler has set. It has no discretion over the route.</li>
-</ul>
-<p>Which has more agency? The research assistant has more freedom to choose a method. The standing order can spend money without another conversation. Ranking them requires deciding which of those differences matters.</p>
-<p>Shavit and colleagues distinguish the complexity of goals and environments, adaptability and independent execution in <em>Practices for Governing Agentic AI Systems</em>, §2.1.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Kapoor and colleagues also examine how supervision and system design shape judgments of agency in <em>AI Agents That Matter</em>, §1.1.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
-<p>In a design review, I’d record <strong>what the system is allowed to change</strong> separately from <strong>how it chooses its next step</strong>.</p>
+<p>A network client might retry a failed lookup. It controls whether to try the same request again. It has no say over whether to investigate a different harbor.</p>
+</div></div><p>Would I put “agent” on a diagram of the server selector? Probably not. “Returns the first healthy server” tells the next engineer more. The label earns its place when it draws attention to a decision someone has handed over.</p>
 </section>
 <section id="what-changes-in-the-design" class="level2">
 <h2 class="anchored" data-anchor-id="what-changes-in-the-design">What changes in the design?</h2>
 <p>For two known quays with cheap lookups, I’d ship the first design. It checks both, and I can test the filter directly. Its cost is an extra lookup when the first quay would have worked.</p>
 <p>Now suppose the carrier sometimes moves the West Quay sailing to a temporary pier. East Quay’s response tells us where that second sailing departs today. The timetable alone can’t tell us which pier to check.</p>
-<p>That changes the interface I’d design. Instead of asking for a report on two fixed quays, I’d let a controller check <strong>one departure point at a time</strong>. A lookup reports arrival time and bicycle space for that departure, plus the location of any alternative or replacement. If the carrier identifies that location explicitly, I’d use a simple rule to follow it. I’d reconsider a model if the only way to find the replacement were to interpret varied notices written for passengers.</p>
-<p>This flexibility has a cost. A second lookup now has to wait for the first to finish. The controller can stop when it finds a match. The application allows at most two lookups for this example and exposes no way to buy a ticket. Those limits hold whichever controller we use.</p>
+<p>I’d change the interface. Let the controller check <strong>one departure point at a time</strong>. A lookup returns sailing details (arrival time and bicycle space), a redirect to another pier, or both. If the carrier identifies the replacement explicitly, I’d use a simple rule to follow it. I’d consider a model if the only way to find it were to interpret varied notices written for passengers.</p>
+<p>The second lookup now has to wait for the first to finish. In return, the controller can skip a lookup or change its destination. The application allows at most two lookups and exposes no way to buy a ticket. Those limits hold whichever controller we use.</p>
 <section id="a-test-that-can-tell-the-designs-apart" class="level3">
 <h3 class="anchored" data-anchor-id="a-test-that-can-tell-the-designs-apart">A test that can tell the designs apart</h3>
 <p>Suppose we want the first suitable crossing with as few lookups as possible. Start at East Quay each time. Change the carrier’s reply and check the calls as well as the answer.</p>
@@ -537,16 +537,54 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>An assistant that always checks East and West gets the opening story right. The third case exposes its assumption about where to look. The last case tests a different error. Reaching the search limit tells us nothing about bicycle space at the unchecked pier.</p>
-<p>This is a proposed test for an invented service. Either rules or a model could pass it. If they made every choice identically, I’d give them the same label for this task.</p>
+<p>An assistant that always checks East and West gets the opening story right. The third case exposes its assumption about where to look.</p>
+<p>For the last case, give the application a controller that <em>tries</em> to make the third call. Check that the carrier receives only two. A controller that stops voluntarily would leave the application’s limit untested.</p>
+<p>These are proposed tests for the fictional service. Either rules or a model could pass them.</p>
 </section>
+</section>
+<section id="the-cheapest-crossing" class="level2">
+<h2 class="anchored" data-anchor-id="the-cheapest-crossing">The cheapest crossing</h2>
+<p>Return to the two original sailings. They’re the only crossings today. Keep the same tools and the same two-lookup limit. Change the request.</p>
+<blockquote class="blockquote">
+<p>Find me the <strong>cheapest</strong> crossing to the island today. I need to arrive by six with my bike. Don’t buy anything.</p>
+</blockquote>
+<p>Previously, if East worked, the search could end there. Now we have a reason to check West even when East works. West might cost less.</p>
+<p>Look again at the fields our lookup returns. There’s no fare.</p>
+<p>With the East Quay rack full, we can still answer. West is the only crossing that meets your requirements, so it’s also the cheapest one that does.</p>
+<p>Now free up one space on the rack. Both ferries get you there in time.</p>
+<p><strong>Making room for one more bicycle just cost us the answer.</strong></p>
+<p>Suppose East costs £8 and West costs £12. Swap the fares. Every observation available to the assistant stays the same. The correct recommendation changes.</p>
+<p>A useful reply would be simple.</p>
+<blockquote class="blockquote">
+<p>Both crossings have room for your bike and arrive by six. I can’t compare their fares from this timetable.</p>
+</blockquote>
+<p>By <em>judgment</em> here I mean deciding what the evidence warrants. We can write this one as a rule. Once we’ve checked both sailings, a single eligible option wins by elimination. If both qualify, we need a way to compare fares. A function can apply that rule even when the traveler controls every lookup.</p>
+<p>The search controller needs to know whether we want <em>any</em> suitable crossing or the <em>cheapest</em>. If only the component writing the reply knows, the search may have stopped a call too soon.</p>
+<p>What should the controller send back? A single flag called <em>done</em> leaves the writer guessing. I’d report <strong>why the search stopped</strong> and <strong>what it verified</strong> separately. Both searches stopped because we’d checked every crossing. Only one established which crossing was cheapest.</p>
+</section>
+<section id="is-agency-a-spectrum" class="level2">
+<h2 class="anchored" data-anchor-id="is-agency-a-spectrum">Is agency a spectrum?</h2>
+<p>Only if we say what varies. Let the model choose where to start, then where to look next, then when to finish. Its control grows while its permissions stay the same.</p>
+<p>Now read the last three words of the original request.</p>
+<blockquote class="blockquote">
+<p>Don’t buy anything.</p>
+</blockquote>
+<p>You delegated the search and kept the purchase decision. A standing order could do the reverse. You pick a sailing and a price ceiling. The program can buy a ticket the moment a bicycle space opens. It can’t choose another route.</p>
+<p>Shavit and colleagues distinguish adaptability and independent execution, among other dimensions.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Kapoor and colleagues examine how supervision and system design shape judgments of agency.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> For a design review, I’d keep four questions separate.</p>
+<ul>
+<li><strong>Intelligence.</strong> Can it interpret an unfamiliar notice about a pier change?</li>
+<li><strong>Agency.</strong> Who chooses which pier to check next?</li>
+<li><strong>Autonomy.</strong> How far can it get before you have to step in?</li>
+<li><strong>Authority.</strong> What have you allowed it to do on your behalf?</li>
+</ul>
+<p>A purchase tool would give the assistant the ability to buy a ticket. You’ve withheld permission. The team building the service remains responsible for enforcing that limit and for what the assistant claims.</p>
 </section>
 <section id="for-discussion" class="level2">
 <h2 class="anchored" data-anchor-id="for-discussion">For discussion</h2>
-<p>Return to the original two quays. Change one line in the first team’s program. It now skips West whenever East works. Everything else stays the same.</p>
-<p>Under our definition, that one line makes it a minimal search agent. A colleague might reasonably describe the change as saving an unnecessary request. The word <em>agent</em> earns its place here only if it helps us notice something about the design.</p>
+<p>When I see “agent” on a diagram, I try to finish the sentence <em>We’ve put this system in charge of …</em> Here I’d write <em>finding a crossing in at most two lookups</em>.</p>
+<p>Now the assistant picks each lookup, reads the result and decides when to stop. Before each lookup you get two buttons, <strong>Approve</strong> and <strong>Reject</strong>. You can veto its choice. You can’t pick another quay.</p>
 <div class="discussion">
-<p><strong>Is deciding when to stop enough to make this an agent, or would you also require it to choose a different way to reach the goal?</strong></p>
+<p><strong>If every lookup needs your approval, who is directing the search?</strong></p>
 </div>
 
 
