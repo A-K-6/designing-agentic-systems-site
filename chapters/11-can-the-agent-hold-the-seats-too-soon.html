@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Can the Agent Hold the Seats Too Soon? – Designing Agentic Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/10-which-flight-did-you-say-yes-to.html" rel="prev">
+<script src="../reader.js" defer></script>
+
+
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cf1f0f093e798133011ced7f9388223c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-76fd5441f0196c4029420b8d9539daae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-cf1f0f093e798133011ced7f9388223c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "found",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Search the book",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Search the book",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles/reader.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title"><span id="sec-timing" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Can the Agent Hold the Seats Too Soon?</span></span></h1>
+        </a>     
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../index.html">Designing Agentic Systems</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-what-is-an-agent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What Is an Agent?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-what-makes-an-agentic-system-good.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What Makes an Agentic System Good?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-when-should-an-agent-ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">When Should an Agent Ask?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-can-the-agent-try-the-other-flight.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Can the Agent Try the Other Flight?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-what-should-an-agent-remember.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">What Should an Agent Remember?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-can-an-agent-keep-your-calendar-private.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Can an Agent Keep Your Calendar Private?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-why-did-the-agent-send-one-more-update.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Why Did the Agent Send One More Update?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-when-was-the-agents-answer-true.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">When Was the Agent’s Answer True?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-who-recommended-the-3-pm-flight.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Who Recommended the 3&nbsp;PM Flight?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-which-flight-did-you-say-yes-to.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Which Flight Did You Say&nbsp;Yes&nbsp;To?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-can-the-agent-hold-the-seats-too-soon.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Can the Agent Hold the Seats Too Soon?</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#who-chose-noon" id="toc-who-chose-noon" class="nav-link active" data-scroll-target="#who-chose-noon">Who chose noon?</a></li>
+  <li><a href="#a-reason-to-wait" id="toc-a-reason-to-wait" class="nav-link" data-scroll-target="#a-reason-to-wait">A reason to wait</a></li>
+  <li><a href="#four-trips-on-the-same-friday" id="toc-four-trips-on-the-same-friday" class="nav-link" data-scroll-target="#four-trips-on-the-same-friday">Four trips on the same Friday</a></li>
+  <li><a href="#give-the-agent-the-same-view" id="toc-give-the-agent-the-same-view" class="nav-link" data-scroll-target="#give-the-agent-the-same-view">Give the agent the same view</a></li>
+  <li><a href="#two-extra-minutes" id="toc-two-extra-minutes" class="nav-link" data-scroll-target="#two-extra-minutes">Two extra minutes</a></li>
+  <li><a href="#i-made-the-worker-faster" id="toc-i-made-the-worker-faster" class="nav-link" data-scroll-target="#i-made-the-worker-faster">I made the worker faster</a></li>
+  <li><a href="#what-id-build" id="toc-what-id-build" class="nav-link" data-scroll-target="#what-id-build">What I’d build</a></li>
+  <li><a href="#for-discussion" id="toc-for-discussion" class="nav-link" data-scroll-target="#for-discussion">For discussion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block"><span id="sec-timing" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Can the Agent Hold the Seats Too Soon?</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>At 12:12 your sister calls.</p>
+<p>“I got a seat on the other train. Buy the tickets.”</p>
+<p>You open the trip.</p>
+<blockquote class="blockquote">
+<p><strong>Hold expired</strong> · 12:10</p>
+</blockquote>
+<p>You check the receipt. Two seats to Istanbul on Friday’s 3&nbsp;PM flight. €180 for both. The price was fixed for the full ten minutes. Every check we asked for in Chapter 10 passed.</p>
+<p>“When did it hold them?” she asks.</p>
+<p>“Noon.”</p>
+<p>“Why so early?”</p>
+<section id="who-chose-noon" class="level2">
+<h2 class="anchored" data-anchor-id="who-chose-noon">Who chose noon?</h2>
+<p>At the end of Chapter 10, your sister’s train was running late. She could still catch another one. I said I’d hold the seats and warn you right away. I was counting on those ten minutes giving you time to reach her.</p>
+<p>If you pressed <strong>Hold now</strong>, I’d still expect the app to send the request immediately. This time, let’s give the agent one more decision.</p>
+<blockquote class="blockquote">
+<p>Use one free hold for the two seats at 3&nbsp;PM. You choose when. I want to be able to pay €180 once I hear from my sister. I’ll buy the tickets myself.</p>
+</blockquote>
+<p>It’s noon on Friday. You’ve both shared train updates with the agent for this trip. It tells you about the delay right away. Your sister is at the station, waiting to find out if there’s room on another train to the airport.</p>
+<p>The airline will accept a new hold <strong>before 12:06</strong>, as long as both seats are still free. Each hold lasts <strong>ten minutes from the moment the airline accepts it</strong>. You need one minute after the call to pay. Payment has to reach the airline <strong>before</strong> the hold expires.</p>
+<p>You’ve authorized just one hold. The agent can’t renew it, change flights or buy the tickets.</p>
+<p>When should it start the ten minutes?</p>
+</section>
+<section id="a-reason-to-wait" class="level2">
+<h2 class="anchored" data-anchor-id="a-reason-to-wait">A reason to wait</h2>
+<p>Suppose we know your sister will call at 12:12. Nobody else wants those seats.</p>
+<ul>
+<li>Hold at <strong>12:00</strong>. The price guarantee ends at 12:10. You’re still waiting for the call.</li>
+<li>Wait <strong>for the call</strong>. The airline stopped taking new holds six minutes ago.</li>
+<li>Hold at <strong>12:04</strong>. You pay at 12:13. The price is good until 12:14.</li>
+</ul>
+<p>The agent sends the same request in each case. Just changing the time can save the trip.</p>
+<section id="is-that-how-an-airline-works" class="level3">
+<h3 class="anchored" data-anchor-id="is-that-how-an-airline-works">Is that how an airline works?</h3>
+<p>I made up the rule that you get ten minutes from acceptance. Before I put a timer in the trip service, I’d look at an actual offer.</p>
+<p>In Duffel’s API, an offer has an expiry time for creating an order. An offer you can hold may also tell you <strong>when the price guarantee ends</strong>. You can have that second time in hand before you place the hold.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Give our offer a fixed end time of 12:10 instead. Put the hold on at 12:04. How much later can you pay because we waited?</p>
+<p><strong>You can’t pay any later. You’ve given up four minutes of protection.</strong></p>
+<p>With a fixed end time, I’d act at noon if the hold could still help. Waiting gives someone else a chance to take the seats. If we already know the call will come at 12:12, I’d tell you the offer can’t cover payment.</p>
+<p>Let’s go back to a hold whose clock starts when the airline accepts.</p>
+</section>
+<section id="when-a-rover-starts-the-heater" class="level3">
+<h3 class="anchored" data-anchor-id="when-a-rover-starts-the-heater">When a rover starts the heater</h3>
+<p>The Perseverance rover has to warm up some instruments before using them. How early should the heater come on for a picture on Mars?</p>
+<p>On a warmer day, the rover’s On Board Planner can start the heater later and still get the picture on time. That saves energy. For one instrument, SHERLOC, staying warm too long can even hurt the quality of the measurements.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>The team on Earth can choose the observation. The rover can use a local temperature reading to choose when to start. What could our agent learn in time to make a better choice?</p>
+</section>
+</section>
+<section id="four-trips-on-the-same-friday" class="level2 compact-tables">
+<h2 class="compact-tables anchored" data-anchor-id="four-trips-on-the-same-friday">Four trips on the same Friday</h2>
+<p>Your sister can call at <strong>12:06</strong> or <strong>12:12</strong>. Either way, she can make the flight. You need one more minute to pay.</p>
+<p>Two other travelers may take the seats at <strong>12:02</strong> if the agent hasn’t held them. Otherwise the offer closes at <strong>12:06</strong>. A hold must start before the cutoff in the table.</p>
+<p>I ran each trip twice. I tried to hold at noon, then replayed the trip with a start at 12:04.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>A <strong>yes</strong> means you could pay €180 in time.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Trip</th>
+<th>Call</th>
+<th>Cutoff</th>
+<th>Noon</th>
+<th>12:04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>12:06</td>
+<td>12:02</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>12:06</td>
+<td>12:06</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>12:12</td>
+<td>12:02</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>12:12</td>
+<td>12:06</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The noon agent got four receipts. The 12:04 agent got two.</p>
+<p><strong>Each agent saved two trips. Only trip 2 worked both ways.</strong></p>
+<section id="what-did-the-detour-save" class="level3">
+<h3 class="anchored" data-anchor-id="what-did-the-detour-save">What did the detour save?</h3>
+<p>Jingjie Hu and colleagues tried a similar comparison in a simulated city. A driving agent received an alert about a crash. The researchers could run the rest of that drive twice, taking the detour the agent chose or staying on the original route.</p>
+<p>One agent took 57 detours. It arrived sooner 23 times and later 23 times. The researchers counted differences under a minute as ties. The average time saved was still positive. A few detours avoided roads that closed completely.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>That’s a reason to look at the trips individually. Imagine that on trip 1 the next fare costs €5 more. On trip 4 the next flight is tomorrow. Would the two agents still look equally good to you?</p>
+</section>
+<section id="could-we-save-three-trips" class="level3">
+<h3 class="anchored" data-anchor-id="could-we-save-three-trips">Could we save three trips?</h3>
+<p>Trip 3 looks difficult. We’d have to hold before 12:02 and keep the price past 12:13. Ten minutes can’t cover that gap.</p>
+<p>For the other three, I found a start that works in each row. Try noon for trips 1 and 2, and 12:04 for trip 4.</p>
+<p>Now imagine giving that plan to the engineer building the agent. Cover the call and cutoff columns first. They contain the two things the engineer can only find out later.</p>
+</section>
+</section>
+<section id="give-the-agent-the-same-view" class="level2">
+<h2 class="anchored" data-anchor-id="give-the-agent-the-same-view">Give the agent the same view</h2>
+<p>Put yourself in charge of trips <strong>1</strong> and <strong>4</strong>. You know the four possibilities. You can see that both seats are free. You can check again as often as you like.</p>
+<p>It’s 12:01. Which trip are you on?</p>
+<p>In trip 1 the other travelers will take the seats at 12:02. In trip 4 a hold that starts now will expire two minutes before you can finish paying.</p>
+<p>Right up to 12:02, the app sees the same thing on both trips. Even a perfect report of the current seat count says <strong>two</strong>.</p>
+<p>If you act before 12:02, you lose trip 4. If you wait to see whether someone takes the seats, you lose trip 1.</p>
+<p>I tried all 360 possible start seconds from noon through 12:05:59. The best single start saved two trips. More checks couldn’t help. The <strong>first difference the agent can see comes too late</strong>.</p>
+<div class="definition">
+<p>When you test a plan, stop the replay just before the decision. Hide everything the agent hasn’t learned yet. Could it still choose the action you gave it credit for?</p>
+</div>
+<p>In scheduling research, <strong>dynamic controllability</strong> asks whether there’s a strategy that meets the time constraints in every allowed case using only what the system has learned so far.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>In Chapter 10 we asked how much control <em>you</em> have over the agent. Here we’re asking whether the <em>agent</em> can control the timing well enough to keep its promise.</p>
+<p>For trip 3, even knowing the future wouldn’t help. For trips 1 and 4, we can point to the missing piece of information. <strong>Which call should we plan for?</strong></p>
+<section id="one-message-before-the-call" class="level3">
+<h3 class="anchored" data-anchor-id="one-message-before-the-call">One message before the call</h3>
+<p>Suppose the station publishes two lists of people who got seats on the other train. At 12:01 your sister learns which list to check. She shares one detail with you and the agent.</p>
+<blockquote class="blockquote">
+<p>I’ll know at 12:12.</p>
+</blockquote>
+<p>She still doesn’t know whether she has a seat. She knows <strong>when she’ll find out</strong>.</p>
+<p>I tried a rule. For the 12:06 list, start the hold as soon as the message arrives. For the 12:12 list, wait until 12:04.</p>
+<p>With the right list time at 12:01, the agent saved trips 1, 2 and 4. That’s as many as I could save with the completed records in front of me.</p>
+<p>I changed when the message reached the agent. So far, I’m letting the airline respond instantly.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<ul>
+<li>At <strong>12:01:59</strong> the rule still saved all three.</li>
+<li>At <strong>12:02:00</strong> it saved trips 2 and 4. The other travelers got there first on trip 1.</li>
+</ul>
+<p>Then I delivered the message at 12:01 again and gave the wrong list time on every trip. Only trip 2 worked.</p>
+<p>The rule stayed the same. The airline offered the same seats at the same prices. The wrong list time cost us two trips.</p>
+<p>I’d be willing to use a confirmed list time. If the model guessed when your sister might call, I’d want to know how often its guesses led us to give up a hold we could have used.</p>
+</section>
+</section>
+<section id="two-extra-minutes" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="two-extra-minutes">Two extra minutes</h2>
+<p>The airline offers to hold the seats <strong>and the price for twelve minutes</strong>. You agree. The call times and cutoffs stay the same.</p>
+<p>Can one start save all four trips without the early message?</p>
+<p>I tried every whole minute from noon to 12:05. Each saved two trips.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Try the hardest row first. In trip 3 the seats go at 12:02. Payment reaches the airline at 12:13.</p>
+</div></div><p>Start at 12:01 and payment arrives <strong>at</strong> expiry. It has to arrive earlier. At 12:02 the other travelers get the seats.</p>
+<p>Try <strong>12:01:30</strong>. The seats are free. The hold lasts until 12:13:30. Even on trip 3, you have thirty seconds left.</p>
+<p><img src="../styles/hold-timing.svg" class="img-fluid" alt="To beat the other travelers, the airline has to accept before 12:02. A ten-minute hold must start after 12:03 to cover payment at 12:13. A twelve-minute hold can start after 12:01. All four trips work between 12:01 and 12:02, excluding both endpoints."></p>
+<p>There are <strong>59</strong> good starts, from 12:01:01 through 12:01:59. A test that tries only whole minutes misses every one.</p>
+</section>
+<section id="i-made-the-worker-faster" class="level2">
+<h2 class="anchored" data-anchor-id="i-made-the-worker-faster">I made the worker faster</h2>
+<p>I put the hold on a timer in Python. I used the standard scheduler and gave it a clock I could move by hand. I scheduled another job for the same instant and gave that job higher priority. The two jobs shared a worker.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>The worker sends the request when the timer runs. The airline still answers instantly. The hold lasts twelve minutes.</p>
+<p>Try <strong>trip 3</strong> again. Can you get the seats before 12:02 and keep the price past 12:13?</p>
+<p>Set the timer for <strong>12:01:00</strong>. Give the other job 30 seconds of work. Now remove that work. How many trips can you still make?</p>
+<div class="exercise hold-timing">
+  <fieldset>
+    <legend>Timer due</legend>
+    <div class="exercise-options">
+      <input type="radio" name="timer" id="timer-00" checked="">
+      <label for="timer-00">12:01:00</label>
+      <input type="radio" name="timer" id="timer-15">
+      <label for="timer-15">12:01:15</label>
+      <input type="radio" name="timer" id="timer-30">
+      <label for="timer-30">12:01:30</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Time the other job takes</legend>
+    <div class="exercise-options">
+      <input type="radio" name="busy" id="busy-0">
+      <label for="busy-0">0 s</label>
+      <input type="radio" name="busy" id="busy-29">
+      <label for="busy-29">29 s</label>
+      <input type="radio" name="busy" id="busy-30" checked="">
+      <label for="busy-30">30 s</label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+    <dl class="observations">
+      <div>
+        <dt>Hold if accepted</dt>
+        <dd class="due-00 wait-0"><strong>12:01:00</strong> to 12:13:00</dd>
+        <dd class="due-00 wait-29"><strong>12:01:29</strong> to 12:13:29</dd>
+        <dd class="due-00 wait-30"><strong>12:01:30</strong> to 12:13:30</dd>
+        <dd class="due-15 wait-0"><strong>12:01:15</strong> to 12:13:15</dd>
+        <dd class="due-15 wait-29"><strong>12:01:44</strong> to 12:13:44</dd>
+        <dd class="due-15 wait-30"><strong>12:01:45</strong> to 12:13:45</dd>
+        <dd class="due-30 wait-0"><strong>12:01:30</strong> to 12:13:30</dd>
+        <dd class="due-30 wait-29"><strong>12:01:59</strong> to 12:13:59</dd>
+        <dd class="due-30 wait-30"><strong>12:02:00</strong> to 12:14:00</dd>
+      </div>
+    </dl>
+    <div class="exercise-result">
+      <p class="too-early"><strong>2 of 4 trips.</strong> All four holds go through. In trips 3 and 4 the price expires just as you pay.</p>
+      <p class="in-time"><strong>4 of 4 trips.</strong> You get the seats before 12:02. The price lasts past 12:13.</p>
+      <p class="too-late"><strong>2 of 4 trips.</strong> In trips 1 and 3 the other travelers get the seats at 12:02.</p>
+    </div>
+  </div>
+</div>
+<div class="exercise-summary" data-summary="See what happens at each timer setting">
+<p><strong>12:01:00.</strong> With 30 or 29 seconds of work ahead of us, all four trips work. Remove the other job and the price expires at 12:13. Only trips 1 and 2 work.</p>
+<p><strong>12:01:15.</strong> With 0, 29 or 30 seconds of other work, all four trips work.</p>
+<p><strong>12:01:30.</strong> With 0 or 29 seconds of other work, all four trips work. With 30 seconds, the request arrives at 12:02. Only trips 2 and 4 work.</p>
+</div>
+<p>With the other job in front of us, the request went out at 12:01:30. All four trips worked. I took that job away. The worker ran exactly on time. We lost both trips with late calls.</p>
+<p><strong>The queue had been hiding a mistake in the schedule.</strong></p>
+<p>Try starting from 12:01:30 instead. With 29 seconds of work ahead of us, all four trips worked. With 30 seconds, we lost both trips where the other travelers arrived at 12:02.</p>
+<section id="which-time-can-we-promise" class="level3">
+<h3 class="anchored" data-anchor-id="which-time-can-we-promise">Which time can we promise?</h3>
+<p>How long can it take from the time the job is due until the airline accepts the hold? Include the queue, the trip service’s checks and the request to the airline.</p>
+<p>Suppose that takes anywhere from <strong>zero to thirty seconds</strong>. I’d set the timer for <strong>12:01:15</strong>. The airline could accept as early as 12:01:15 or as late as 12:01:45. Both fit.</p>
+<p>I checked which timer settings worked for every delay up to a given limit, in whole seconds.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Delay after the timer is due</th>
+<th>Timer settings that cover all four trips</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 seconds</td>
+<td>59</td>
+</tr>
+<tr class="even">
+<td>0 to 30 seconds</td>
+<td>29</td>
+</tr>
+<tr class="odd">
+<td>0 to 58 seconds</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>0 to 59 seconds</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>One second separates the last two rows. With a delay of up to 58 seconds, we can set the timer for 12:01:01 and use the whole window. Give it one second more and the request might arrive at 12:02.</p>
+<p>For example, Amazon EventBridge Scheduler can invoke a target scheduled for 1:00 at any time from 1:00:00 through 1:00:59, even with the flexible time window turned off.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> On our clock, an invocation at 12:01:59 would leave less than a second to reach the airline.</p>
+</section>
+<section id="its-1202.-should-the-worker-skip-the-job" class="level3">
+<h3 class="anchored" data-anchor-id="its-1202.-should-the-worker-skip-the-job">It’s 12:02. Should the worker skip the job?</h3>
+<p>The last time that could protect all four trips has passed. The offer is still open for another four minutes.</p>
+<p>I ran the late job. Two requests failed because the seats were gone. Two got holds you could use. Skipping the job would have lost those two as well.</p>
+<p><strong>We lost the guarantee at 12:02. We still had a chance.</strong></p>
+<p>I’d still try if the offer and your permission allow it. If you’d said “don’t place a hold after 12:01:59,” I’d stop.</p>
+</section>
+</section>
+<section id="what-id-build" class="level2">
+<h2 class="anchored" data-anchor-id="what-id-build">What I’d build</h2>
+<p>With the <strong>twelve-minute hold</strong> and a delay of at most thirty seconds, I’d set one timer for 12:01:15. That’s scheduled work. I can leave your sister out of the timing decision.</p>
+<div class="definition">
+<p>My <strong>timeliness</strong> test uses the original four trips and all 31 delays from zero to thirty seconds. A hold that expires at or before payment counts as a miss. With the timer set for 12:01:15 you could pay €180 in all 124 cases.</p>
+</div>
+<p>With the <strong>ten-minute hold</strong>, I’d have the agent check your sister’s message. Change the list time in her reply and the agent changes its next step. It can send the request now or set a timer for later. That’s the test we used in Chapter 1.</p>
+<p>How long can the agent wait for the message?</p>
+<p>I tried 12:01, when the station tells her which list to check. If there’s no message, try for the seats. The message arrived <strong>one second later</strong>. The agent had already chosen to act. We lost trip&nbsp;4.</p>
+<section id="the-last-second-we-can-give-her" class="level3">
+<h3 class="anchored" data-anchor-id="the-last-second-we-can-give-her">The last second we can give her</h3>
+<p>Keep the thirty-second limit on the delay. To protect trip 1 we have to reach the airline by 12:01:59. That gives the agent until <strong>12:01:29</strong> to decide.</p>
+<p>I started with a single timer. A message from your sister updates the trip. Only the timer asks the agent to decide.</p>
+<ol type="1">
+<li>At 12:01:29, read the list time recorded for this trip.</li>
+<li>If it’s the later list, set the hold for 12:04.</li>
+<li>Otherwise, try now. That includes the case where the message is missing.</li>
+</ol>
+<p>I ran the rule with every delay from zero to thirty seconds. With the message recorded at 12:01:28, we kept trips 1, 2 and 4 every time. At 12:01:30, or with no message, we kept 1 and 2.</p>
+<p>I tried both orders at <strong>12:01:29</strong>. If the service saved the message before the timer read the trip, we kept trip 4. If the timer read first, we lost it. Two records with the same timestamp can leave that question open.</p>
+<p>With no message, I’m choosing to protect trip 1. If missing trip 4 would leave you at the airport overnight, I’d choose 12:04 instead.</p>
+</section>
+<section id="who-promised-us-the-first-two-minutes" class="level3">
+<h3 class="anchored" data-anchor-id="who-promised-us-the-first-two-minutes">Who promised us the first two minutes?</h3>
+<p>I’ve been assuming that nobody else can take the seats before 12:02. Where would I get that promise?</p>
+<p>In a second design, <strong>either the message or the timer can wake the agent</strong>. I gave both events to one worker. It chooses a time on the first event and ignores the second.</p>
+<p>Both designs saved the same trips for every message and delay I tried.</p>
+<p>Then I changed one thing in trip 1. The other travelers now want the seats at <strong>12:01:20</strong>. The message about the early list arrives at 12:01. Reaching the airline takes ten seconds.</p>
+<ul>
+<li><strong>Timer only.</strong> The agent checks at 12:01:29. The request reaches the airline at 12:01:39. The seats are gone.</li>
+<li><strong>Message or timer.</strong> The agent acts on the message. The airline holds the seats at 12:01:10.</li>
+</ul>
+<p>In an open sale, I’d let the agent act on the message. If the airline guaranteed us the first two minutes, I’d keep the single timer.</p>
+</section>
+<section id="two-workers-one-decision" class="level3">
+<h3 class="anchored" data-anchor-id="two-workers-one-decision">Two workers, one decision</h3>
+<p>Back to the 12:12 list. I tried giving the message and the timer to different workers. Both read the same trip. Neither saw a start time yet. The message worker chose 12:04. The timer worker, still using its earlier copy, chose 12:01:29.</p>
+<p>I let both write to SQLite. The second worker replaced the first decision. Then I added one condition to the write. <strong>Save a time only if the choice is still open.</strong> I tried both orders and reopened the database. Each time the first choice survived.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p>The first <strong>write</strong> wins. A message can arrive first and still lose if its worker is slow.</p>
+<p>I’d have the trip service save the choice next to your approval. Only the service sends the request. After a restart it can still find the work that’s due.</p>
+<p>A saved time tells us when we meant to act. If a request to the airline times out, we still have the problem from Chapter 4.</p>
+</section>
+</section>
+<section id="for-discussion" class="level2">
+<h2 class="anchored" data-anchor-id="for-discussion">For discussion</h2>
+<p>There’s a problem with the way I replayed your trip.</p>
+<p>Here’s the record we started with.</p>
+<blockquote class="blockquote">
+<p>12:00 · The airline holds the seats. You tell your sister.</p>
+<p>12:12 · She calls. She got a seat on the other train.</p>
+<p>12:13 · Too late to pay €180.</p>
+</blockquote>
+<p>I moved the ten-minute hold to 12:04. I left the call at 12:12.</p>
+<p>Why did she call at 12:12?</p>
+<p>If that’s when the station posted the list, my replay makes sense.</p>
+<p>Now listen to your sister.</p>
+<p>“I waited until you told me you had the flights. Then I joined the queue at the ticket office. It took twelve minutes.”</p>
+<p>I ran that version too. Move the hold to 12:04 and her call moves to <strong>12:16</strong>. In fact, I couldn’t find a single start that worked. Every ten-minute hold started a twelve-minute wait.</p>
+<p>Even the twelve-minute hold fails. You still need a minute to pay.</p>
+<p>The original trip record is identical in both versions.</p>
+<p>I’d be comfortable delaying the hold for a list the station publishes at a fixed time. For a queue, I’d first find out whether your sister can join it while we’re still trying to get the seats.</p>
+<p>Now imagine the team wants to change the default for everyone. They’ve replayed a month of trips where the agent acted immediately. Their report says that waiting four minutes would have saved hundreds of fares.</p>
+<p>They moved the holds. <strong>Did they let the calls move too?</strong></p>
+<p>Then I’d ask how they counted the trips we might lose. If we held the last two seats at noon, could we tell whether anyone else would have bought them at 12:02?</p>
+<div class="discussion">
+<p><strong>What evidence would you want before letting the agent wait while someone else could take the seats?</strong></p>
+</div>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Duffel, <a href="https://duffel.com/docs/api/offers/schema#offers-schema-expires-at">the expiry of an offer</a> and <a href="https://duffel.com/docs/guides/holding-orders-and-paying-later#how-does-the-price-guarantee-work">“How does the price guarantee work?”</a>. Check the payment deadline as well. Either deadline can get in the way. Our airline, its times and its one-hold rule are fictional.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Steve Chien, Raymond Francis and Dan Gaines, <a href="https://eos.org/science-updates/the-ai-upgrade-helping-perseverance-work-smarter-on-mars"><em>The AI Upgrade Helping Perseverance Work Smarter on Mars</em>, Figures 2 and 3</a>, <em>Eos</em>, 2026. Figure 2 illustrates a later start for the heater before a panorama. Figure 3 shows why heating time matters to SHERLOC.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>I ran the four cases in Python, using whole seconds on one clock. For the first comparison, acceptance takes no time. A sale, the end of the offer or expiry of a hold wins a tie. I kept the calls and competing requests fixed across runs. Each row counts once. These are test cases with invented times. I didn’t measure how often they happen.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Jingjie Hu and colleagues, <a href="https://arxiv.org/pdf/2611.39889v1#page=6"><em>DynaDrive-Bench</em>, §4.4</a>, <a href="https://arxiv.org/pdf/2611.39889v1#page=16">Appendix E</a> and <a href="https://arxiv.org/pdf/2611.39889v1#page=17">Figure 10a</a>, 2026 preprint. The counts are for GPT-6 Sol. The comparison measures arrival on that drive in the simulator. A few large savings can matter even when the typical detour saves little.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Paul Morris, Nicola Muscettola and Thierry Vidal, <a href="https://ijcai.org/proceedings/2001/0069.pdf#page=1"><em>Dynamic Control of Plans with Temporal Uncertainty</em>, introduction</a>, IJCAI 2001. I’m borrowing the distinction between choosing a schedule in advance, reacting to events and having the benefit of knowing the entire future. The four trips are a small example of my own.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Nikhil Bhargava and colleagues study <a href="https://mers-papers.csail.mit.edu/Other/2018%20CSAIL%20TR%20Bhargava%20Delay%20Controllability/TR%20delay-controllability.pdf#page=8">the delay before an agent can use information about an event</a> and <a href="https://www.ijcai.org/proceedings/2018/12">the cost of communicating in time</a>. Our messages report an assigned list time. The later phone call confirms a seat.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Python’s <a href="https://docs.python.org/3.14/library/sched.html#sched.scheduler.enterabs">event scheduler</a> orders simultaneous events by priority. A job that’s fallen behind <a href="https://docs.python.org/3.14/library/sched.html#sched.scheduler.run">can still run</a>. I used <a href="https://github.com/python/cpython/blob/v3.14.9/Lib/sched.py#L127-L151">CPython 3.14.9</a> with a simulated clock. The other job advanced the clock by 0, 29 or 30 seconds. These are controlled delays, with no live model, airline or payment.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>AWS, <a href="https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html#schedule-types"><em>Schedule types in EventBridge Scheduler</em>, opening note</a>. This describes timing at the target API. I didn’t run the example on AWS.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>I used two SQLite connections and chose the order of the writes. Each statement committed separately. See <a href="https://www.sqlite.org/lang_update.html">SQLite’s description of a conditional update</a>. I ran this on SQLite 3.46.1 and 3.53.1. The test stops at the stored decision. It makes no claim about how many requests reached an airline.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script>
+// The menu button already announces the sidebar state. Its two extra touch
+// targets (the repeated title and the backdrop) have no keyboard action.
+for (const target of document.querySelectorAll(
+  ".quarto-secondary-nav a[data-bs-toggle='collapse'], #quarto-sidebar-glass"
+)) {
+  target.setAttribute("aria-hidden", "true");
+}
+document.querySelector(".quarto-secondary-nav-title .quarto-section-identifier")?.removeAttribute("id");
+
+// Keep the section links available when Quarto hides the right margin.
+const sectionLinks = document.querySelectorAll("#TOC a.nav-link");
+if (sectionLinks.length) {
+  const sections = document.createElement("div");
+  sections.className = "mobile-sections";
+  const title = document.createElement("h2");
+  title.textContent = document.querySelector("#toc-title").textContent;
+  sections.append(title);
+  for (const link of sectionLinks) {
+    const item = document.createElement("a");
+    item.href = link.hash;
+    item.textContent = link.textContent;
+    sections.append(item);
+  }
+  const sidebar = document.querySelector("#quarto-sidebar");
+  sidebar.querySelector(".sidebar-menu-container").append(sections);
+  sections.addEventListener("click", event => {
+    if (event.target.closest("a") && sidebar.classList.contains("show")) {
+      document.querySelector(".quarto-btn-toggle").click();
+    }
+  });
+}
+
+// Preserve table headers for readers when the rows stack on small screens.
+for (const table of document.querySelectorAll("main table")) {
+  if (table.closest(".compact-tables")) continue;
+  if (table.tHead?.rows.length !== 1 || table.tBodies.length !== 1 ||
+      table.querySelector("[colspan], [rowspan]")) continue;
+  const headers = table.tHead.rows[0].cells;
+  const rows = [...table.tBodies[0].rows];
+  if (rows.some(row => row.cells.length !== headers.length)) continue;
+  for (const row of rows) {
+    for (const cell of row.cells) {
+      cell.dataset.column = headers[cell.cellIndex].textContent;
+    }
+  }
+  table.classList.add("stacked");
+}
+
+for (const link of document.querySelectorAll(".footnote-ref")) {
+  link.setAttribute("aria-label", "Source " + link.textContent);
+}
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/10-which-flight-did-you-say-yes-to.html" class="pagination-link" aria-label="Which Flight Did You Say&nbsp;Yes&nbsp;To?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Which Flight Did You Say&nbsp;Yes&nbsp;To?</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

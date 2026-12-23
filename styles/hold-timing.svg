@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="376" viewBox="0 0 550 376" role="img" aria-labelledby="title description">
+  <title id="title">When can the airline start the hold?</title>
+  <desc id="description">To beat the other travelers, start before 12:02. To cover payment at 12:13, a ten-minute hold must start after 12:03. A twelve-minute hold may start after 12:01. Only the longer hold has start times that do both.</desc>
+  <rect width="550" height="376" rx="10" fill="#eef3ef"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#202e34">
+    <text x="275" y="32" text-anchor="middle" font-weight="bold" font-size="21">When can the hold start?</text>
+    <g font-size="19" font-weight="bold">
+      <text x="20" y="75">10 minutes</text>
+      <text x="20" y="231">12 minutes</text>
+    </g>
+    <g stroke="#a8bcb5" stroke-dasharray="3 4">
+      <path d="M183 85V166 M238 85V166 M293 85V166 M348 85V166 M403 85V166 M458 85V166 M513 85V166"/>
+      <path d="M183 241V322 M238 241V322 M293 241V322 M348 241V322 M403 241V322 M458 241V322 M513 241V322"/>
+    </g>
+    <path d="M20 200H530" stroke="#a8bcb5"/>
+    <rect x="239" y="240" width="53" height="84" fill="#bdded1"/>
+    <g font-size="19">
+      <text x="20" y="111">Seats free</text>
+      <text x="20" y="151">Price lasts</text>
+      <text x="20" y="267">Seats free</text>
+      <text x="20" y="307">Price lasts</text>
+    </g>
+    <g stroke-width="12">
+      <path d="M183 105H293 M183 261H293" stroke="#a4472a"/>
+      <path d="M348 145H513 M238 301H513" stroke="#12645f"/>
+    </g>
+    <g fill="#fffdf8" stroke-width="3">
+      <g stroke="#a4472a">
+        <circle cx="293" cy="105" r="6"/>
+        <circle cx="293" cy="261" r="6"/>
+      </g>
+      <g stroke="#12645f">
+        <circle cx="348" cy="145" r="6"/>
+        <circle cx="238" cy="301" r="6"/>
+        <circle cx="513" cy="145" r="6"/>
+        <circle cx="513" cy="301" r="6"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="17">
+      <text x="183" y="184">12:00</text>
+      <text x="293" y="184">12:02</text>
+      <text x="348" y="184">12:03</text>
+      <text x="513" y="184">12:06</text>
+      <text x="183" y="342">12:00</text>
+      <text x="238" y="342">12:01</text>
+      <text x="293" y="342">12:02</text>
+      <text x="513" y="342">12:06</text>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="517" y="75" fill="#913c21" text-anchor="end">No overlap</text>
+      <text x="517" y="231" fill="#12645f" text-anchor="end">59 possible starts</text>
+    </g>
+    <text x="275" y="366" text-anchor="middle" font-size="16.5">An open circle excludes that instant.</text>
+  </g>
+</svg>
