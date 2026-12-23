@@ -36,7 +36,7 @@
     --wash: #1d3134;
   }
   .quarto-dark #title-block-header::after { filter: brightness(1.7) saturate(.8); }
-  .quarto-dark main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"], [src$="/one-hold.svg"], [src$="/trip-memory.svg"], [src$="/private-calendar.svg"], [src$="/stop-sharing.svg"], [src$="/seat-checks.svg"], [src$="/flight-card.svg"]) { filter: invert(1) hue-rotate(180deg); }
+  .quarto-dark main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"], [src$="/one-hold.svg"], [src$="/trip-memory.svg"], [src$="/private-calendar.svg"], [src$="/stop-sharing.svg"], [src$="/seat-checks.svg"], [src$="/flight-card.svg"], [src$="/hold-choice.svg"]) { filter: invert(1) hue-rotate(180deg); }
 }
 body { background-color: var(--paper); color: var(--ink); }
 a { text-underline-offset: .15em; }
@@ -96,7 +96,7 @@ main h2 {
 main h3 { font-size: 1.24em; line-height: 1.3; margin-top: 1.9rem; }
 main p, main li { text-wrap: pretty; }
 main p { margin-bottom: 1.05em; }
-main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"], [src$="/one-hold.svg"], [src$="/trip-memory.svg"], [src$="/private-calendar.svg"], [src$="/stop-sharing.svg"], [src$="/seat-checks.svg"], [src$="/flight-card.svg"]) { display: block; margin: 1.5em auto; }
+main img:is([src$="/search-loop.svg"], [src$="/search-time.svg"], [src$="/ask-deadline.svg"], [src$="/one-hold.svg"], [src$="/trip-memory.svg"], [src$="/private-calendar.svg"], [src$="/stop-sharing.svg"], [src$="/seat-checks.svg"], [src$="/flight-card.svg"], [src$="/hold-choice.svg"]) { display: block; margin: 1.5em auto; }
 main li + li { margin-top: .52em; }
 main strong { font-weight: 660; }
 main > header + p, #about-this-book > h1 + p {
@@ -237,7 +237,7 @@ main .compact-tables .table :is(th,td):not(:first-child) {
 .exercise input:checked + label { background: var(--teal); color: var(--paper); border-color: var(--teal); }
 .exercise input:focus-visible + label { outline: 3px solid var(--rust); outline-offset: 3px; }
 .exercise label:hover { border-color: var(--teal); }
-:is(.trip-memory, .calendar-view, .flight-card) fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+:is(.trip-memory, .calendar-view, .flight-card, .hold-choice) fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
 :is(.trip-memory, .calendar-view, .flight-card) .exercise-options {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 18rem; margin-left: auto;
@@ -253,6 +253,16 @@ main .compact-tables .table :is(th,td):not(:first-child) {
   .seat-checks legend + .exercise-options { grid-template-columns: .8fr 1.25fr 1.95fr; }
 }
 .flight-card .exercise-options { grid-template-columns: 2fr 3fr; }
+.hold-choice legend + .exercise-options {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  clear: both; padding-top: .65rem;
+}
+.hold-choice fieldset + fieldset .exercise-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hold-choice label { display: grid; place-items: center; padding-inline: .28rem; text-align: center; }
+.hold-choice legend { margin-top: 0; width: 100%; }
+@container (max-width: 24rem) {
+  .hold-choice .exercise-options label { padding-inline: .15rem; }
+}
 .exercise .observations { margin: 0 0 .6rem; }
 .observations > div {
   display: grid; grid-template-columns: 31% 1fr; gap: .75rem;
@@ -309,7 +319,15 @@ main .compact-tables .table :is(th,td):not(:first-child) {
     .flight-card:has(#sent-option:checked) .sent-recommendation,
     .flight-card:has(#sent-recommendation:checked) .sent-option,
     .flight-card:has(#record-check:checked) .show-app,
-    .flight-card:has(#record-app:checked) .show-check { display: none; }
+    .flight-card:has(#record-app:checked) .show-check,
+    .hold-choice:has(#choice-shared:checked) .separate,
+    .hold-choice:has(#choice-separate:checked) .shared,
+    .hold-choice:not(:has(#choice-before:checked)) .before,
+    .hold-choice:not(:has(#choice-during:checked)) .during,
+    .hold-choice:not(:has(#choice-after:checked)) .after,
+    .hold-choice:has(#choice-shared:checked):has(#choice-before:checked) .start-three,
+    .hold-choice:has(#choice-shared:checked):not(:has(#choice-after:checked)) .end-three,
+    .hold-choice:has(#choice-after:checked) .end-nine { display: none; }
   }
 }
 
@@ -389,7 +407,7 @@ main .compact-tables .table :is(th,td):not(:first-child) {
   main h1.title .quarto-section-identifier { padding-right: 0; }
   #title-block-header:has(.chapter-number)::after { display: none; }
   main .compact-tables table.table { font-size: .79rem; }
-  :is(.ask-traveler, .one-hold, .trip-memory, .calendar-view, .stop-sharing, .seat-checks, .flight-card) label { padding-inline: .35rem; font-size: .79rem; text-align: center; }
+  :is(.ask-traveler, .one-hold, .trip-memory, .calendar-view, .stop-sharing, .seat-checks, .flight-card, .hold-choice) label { padding-inline: .35rem; font-size: .79rem; text-align: center; }
 }
 @media screen and (max-width: 540px) {
   main .table.stacked :is(colgroup,thead) {

@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Which Flight Did You Say&nbsp;Yes&nbsp;To? – Designing Agentic Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/09-who-recommended-the-3-pm-flight.html" rel="prev">
+<script src="../reader.js" defer></script>
+
+
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cf1f0f093e798133011ced7f9388223c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-76fd5441f0196c4029420b8d9539daae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-cf1f0f093e798133011ced7f9388223c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "found",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Search the book",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Search the book",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles/reader.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title"><span id="sec-approval" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Which Flight Did You Say&nbsp;Yes&nbsp;To?</span></span></h1>
+        </a>     
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../index.html">Designing Agentic Systems</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-what-is-an-agent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What Is an Agent?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-what-makes-an-agentic-system-good.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What Makes an Agentic System Good?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-when-should-an-agent-ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">When Should an Agent Ask?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-can-the-agent-try-the-other-flight.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Can the Agent Try the Other Flight?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-what-should-an-agent-remember.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">What Should an Agent Remember?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-can-an-agent-keep-your-calendar-private.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Can an Agent Keep Your Calendar Private?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-why-did-the-agent-send-one-more-update.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Why Did the Agent Send One More Update?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-when-was-the-agents-answer-true.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">When Was the Agent’s Answer True?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-who-recommended-the-3-pm-flight.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Who Recommended the 3&nbsp;PM Flight?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-which-flight-did-you-say-yes-to.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Which Flight Did You Say&nbsp;Yes&nbsp;To?</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#the-button-never-moved" id="toc-the-button-never-moved" class="nav-link active" data-scroll-target="#the-button-never-moved">The button never moved</a></li>
+  <li><a href="#move-the-update" id="toc-move-the-update" class="nav-link" data-scroll-target="#move-the-update">Move the update</a></li>
+  <li><a href="#the-other-way-to-get-the-wrong-flight" id="toc-the-other-way-to-get-the-wrong-flight" class="nav-link" data-scroll-target="#the-other-way-to-get-the-wrong-flight">The other way to get the wrong flight</a></li>
+  <li><a href="#do-you-want-to-approve-a-lower-fare" id="toc-do-you-want-to-approve-a-lower-fare" class="nav-link" data-scroll-target="#do-you-want-to-approve-a-lower-fare">Do you want to approve a lower fare?</a></li>
+  <li><a href="#where-should-we-check-the-terms" id="toc-where-should-we-check-the-terms" class="nav-link" data-scroll-target="#where-should-we-check-the-terms">Where should we check the terms?</a></li>
+  <li><a href="#what-id-build" id="toc-what-id-build" class="nav-link" data-scroll-target="#what-id-build">What I’d build</a></li>
+  <li><a href="#for-discussion" id="toc-for-discussion" class="nav-link" data-scroll-target="#for-discussion">For discussion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block"><span id="sec-approval" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Which Flight Did You Say&nbsp;Yes&nbsp;To?</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>“Why did you pick the morning flight?”</p>
+<p>“I didn’t.”</p>
+<p>Your sister shows you the receipt.</p>
+<blockquote class="blockquote">
+<p>Two seats on hold · Friday · 9&nbsp;AM to Istanbul</p>
+</blockquote>
+<p>“I pressed <strong>Hold 3&nbsp;PM</strong>.”</p>
+<p>This time we have the record we wanted in Chapter 9. We know which words the app put on the button.</p>
+<p>You’re right. It said <strong>Hold 3&nbsp;PM</strong> when you pressed it.</p>
+<p>It said <strong>Hold 9&nbsp;AM</strong> when you let go.</p>
+<section id="the-button-never-moved" class="level2">
+<h2 class="anchored" data-anchor-id="the-button-never-moved">The button never moved</h2>
+<p>Go back to the four seconds between the two answers. Let’s give the app one new ability. You can now tap a button to hold two seats for ten minutes, free of charge. The agent can still search on its own. It needs your permission for each hold.</p>
+<p>At second nine you see two seats on the afternoon flight. The card says <strong>€180 for both, fixed for ten minutes</strong>. The agent is still checking the morning flight.</p>
+<p>At second eleven your sister buys the train ticket. Her train gets to the airport at noon. You decide to take the afternoon flight.</p>
+<p>The agent knows you prefer mornings. It has no way to see the ticket on your sister’s phone.</p>
+<p>Just before second thirteen you press <strong>Hold 3&nbsp;PM</strong>. While your finger is on the screen, the agent finds two seats at 9&nbsp;AM. The app updates the card, including the button.</p>
+<p>The app sends the choice attached to the button at the click. The trip service checks that this offer is open for you on this trip. It is. The airline holds two seats at 9&nbsp;AM.</p>
+<p><strong>The service knows which choice arrived. How could it know which one you reached for?</strong></p>
+</section>
+<section id="move-the-update" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="move-the-update">Move the update</h2>
+<p>I put one button on a page in Chromium. I changed its label and the flight it selected without moving or resizing it.</p>
+<p>I tried a simulated touch, a mouse click and the space bar with the button in focus. I made the change between pressing and releasing. All three gave me the same result.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<blockquote class="blockquote">
+<p>At the start of the press · <strong>Hold 3&nbsp;PM</strong></p>
+<p>When the click fired · <strong>Hold 9&nbsp;AM</strong></p>
+</blockquote>
+<p>We could send the request as soon as you touch the button. Then you’d lose the chance to slide your finger away to cancel.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Here’s a rule we can try. Remember the choice at the start. Wait for the click. If the choice has changed, ask again.</p>
+<section id="when-does-that-rule-work" class="level3">
+<h3 class="anchored" data-anchor-id="when-does-that-rule-work">When does that rule work?</h3>
+<p>Aim for the spot where you saw <strong>Hold 3&nbsp;PM</strong>. Change when 9&nbsp;AM appears. Then try one button per flight. What will the app send?</p>
+<div class="exercise hold-choice">
+  <fieldset>
+    <legend>When does 9 AM appear?</legend>
+    <div class="exercise-options">
+      <input type="radio" name="arrival" id="choice-before">
+      <label for="choice-before">Before press</label>
+      <input type="radio" name="arrival" id="choice-during" checked="">
+      <label for="choice-during">During press</label>
+      <input type="radio" name="arrival" id="choice-after">
+      <label for="choice-after">After click</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Buttons on the card</legend>
+    <div class="exercise-options">
+      <input type="radio" name="layout" id="choice-shared" checked="">
+      <label for="choice-shared">One button</label>
+      <input type="radio" name="layout" id="choice-separate">
+      <label for="choice-separate">One per flight</label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+    <dl class="observations">
+      <div>
+        <dt>At press</dt>
+        <dd class="start-three"><strong>Hold 3 PM</strong></dd>
+        <dd class="before shared"><strong>Hold 9 AM</strong></dd>
+      </div>
+      <div>
+        <dt>At click</dt>
+        <dd class="end-three"><strong>Hold 3 PM</strong></dd>
+        <dd class="end-nine shared"><strong>Hold 9 AM</strong></dd>
+      </div>
+    </dl>
+    <div class="exercise-result">
+      <p class="before shared"><strong>Send 9 AM.</strong> The labels match. You could already have been reaching for 3 PM.</p>
+      <p class="during shared"><strong>Ask again.</strong> The button changed during the press.</p>
+      <p class="after shared"><strong>Send 3 PM.</strong> The button changes after the click. The request keeps the flight you clicked.</p>
+      <p class="separate"><strong>Send 3 PM.</strong> The first button still says Hold 3 PM. The morning flight has its own button.</p>
+    </div>
+  </div>
+</div>
+<div class="exercise-summary" data-summary="See what the app would send in each case">
+<p><strong>Before the press.</strong> The button says Hold 9&nbsp;AM both times. Send 9&nbsp;AM.</p>
+<p><strong>During the press.</strong> Hold 3&nbsp;PM changes to Hold 9&nbsp;AM. Ask again.</p>
+<p><strong>After the click.</strong> The button says Hold 3&nbsp;PM both times. Send 3&nbsp;PM.</p>
+<p><strong>One button per flight.</strong> All three timings give you 3&nbsp;PM. You can choose 9&nbsp;AM separately.</p>
+</div>
+<p>The case that worries me is the one where the update comes just <strong>before</strong> your finger touches the screen.</p>
+<p>Now the button says <strong>Hold 9&nbsp;AM</strong> when you press it and when you let go. The check passes.</p>
+<p>Imagine two people making exactly that tap. You were already reaching for 3&nbsp;PM. I noticed the morning flight and wanted it. Give an engineer a recording of the screen and every input event. Where in that recording can she see the difference?</p>
+</section>
+<section id="how-much-time-would-you-need-to-stop" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="how-much-time-would-you-need-to-stop">How much time would you need to stop?</h3>
+<p>Philippe Schmid and colleagues asked 16 people to click targets with a mouse. Sometimes the target turned red. If it did, participants were supposed to stop themselves from clicking.</p>
+<p>The researchers estimated when each click would happen. When the signal came about <strong>350 milliseconds</strong> before the expected click, people managed to stop about half the time.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>It’s tempting to disable the new button for 350 milliseconds. Think about the other half. And these people were watching for a stop signal, using a mouse. We’re asking a traveler to notice a different departure time on a phone.</p>
+<p>Alice Loizeau and colleagues studied several ways to handle a window that appears while someone is reaching for something else. One blocked early clicks. Another put the window away from the path of the pointer.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>With two flights I’d use the space we have. Leave <strong>Hold 3&nbsp;PM</strong> where it is. Reserve another place for the morning result. When the agent finds two seats, enable <strong>Hold 9&nbsp;AM</strong> there. It can put <strong>Recommended</strong> next to 9&nbsp;AM.</p>
+<p>I ran all three timings again with the two buttons. The same touch, mouse and keyboard actions selected 3&nbsp;PM every time. I clicked the morning button separately and got 9&nbsp;AM.</p>
+<p><strong>The agent can change its advice without changing your choice.</strong></p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Try sorting the flights every time the agent changes its recommendation. What happens to the spot where you saw 3&nbsp;PM?</p>
+</div></div><p>This costs room on the screen. If we had twenty flights, I’d let a tap open a separate review of one departure. Keep that review still while the agent updates the list behind it. The extra step costs time.</p>
+</section>
+</section>
+<section id="the-other-way-to-get-the-wrong-flight" class="level2">
+<h2 class="anchored" data-anchor-id="the-other-way-to-get-the-wrong-flight">The other way to get the wrong flight</h2>
+<p>Take the case where you finished the tap before 9&nbsp;AM appeared. In the exercise the app kept the choice it had at the click.</p>
+<p>Now change only the message the app sends to the trip service.</p>
+<blockquote class="blockquote">
+<p>Hold the flight on card 7.</p>
+</blockquote>
+<p>By the time the service reads it, card 7 shows 9&nbsp;AM.</p>
+<p>Chapter 9 gave each update a number so we could find out what happened. Now we need to decide what the trip service can <strong>do</strong> with the answer.</p>
+<p>I’d have the service prepare a proposal for the afternoon hold. Give it a reference, say <strong>31</strong>. The app builds the button from that proposal. A tap sends back 31. The morning proposal gets <strong>32</strong>.</p>
+<p>Now imagine the two messages cross. The trip service sends 32 to your phone just as your phone sends 31 back. Would you reject your choice because a newer proposal exists?</p>
+<p>I’d look up 31. If it’s still open for you on this trip, I’d use it. The agent has learned something new about the morning flight. You can still choose the afternoon one.</p>
+<p>What would happen if the agent could change what 31 means?</p>
+<section id="two-requests-for-the-same-tool-call" class="level3">
+<h3 class="anchored" data-anchor-id="two-requests-for-the-same-tool-call">Two requests for the same tool call</h3>
+<p>I ran a test from Microsoft’s Agent Framework. It uses a simulated model. A tool takes one value. The model refers to that value by ID. While the tool is waiting for approval, the test changes the stored value from “original” to “changed”.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>Here’s what happened when I ran it.</p>
+<ol type="1">
+<li>Approve the first request. The tool receives nothing. A second request appears.</li>
+<li>Send the first approval again. The tool still receives nothing.</li>
+<li>Approve the second request. The tool receives “changed” once.</li>
+</ol>
+<p>The test checked the IDs. The two requests had the <strong>same tool call ID</strong> and <strong>different approval IDs</strong>. The test passed with both streaming and ordinary replies.</p>
+<p>The framework could tell that the proposal had changed. The test never put a button in front of a person. We need both tests.</p>
+<p>For the flight, I’d have the trip service keep the terms of 31 fixed. It can mark the proposal expired or withdrawn. It can issue another one. It can’t turn 31 into a morning flight.</p>
+<p>If you type “yes” after two questions, I’d look for which one you replied to. If all the app has is the word and both choices are still open, I’d ask which flight you mean.</p>
+</section>
+</section>
+<section id="do-you-want-to-approve-a-lower-fare" class="level2">
+<h2 class="anchored" data-anchor-id="do-you-want-to-approve-a-lower-fare">Do you want to approve a lower fare?</h2>
+<p>Your sister has a question for the engineer.</p>
+<p>“Suppose I tap when the price is €180. While you’re checking, the airline offers us the same flight for €170. Do I have to be quick enough to tap again?”</p>
+<p>So far I’ve said we should keep the proposal fixed. I haven’t said what goes in it.</p>
+<p>Let’s put two possible versions next to the button. In each, the hold is free and the app can’t buy anything.</p>
+<blockquote class="blockquote">
+<p><strong>Hold this offer.</strong> Two seats on Friday’s 3&nbsp;PM flight. Offer A. Total fare €180, guaranteed for ten minutes.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Hold under these conditions.</strong> Two seats on Friday’s 3&nbsp;PM flight. Use any offer on that flight that guarantees a total fare of at most €180 for ten minutes.</p>
+</blockquote>
+<p>If A expires, the first version needs a new approval. The second lets the agent take the €170 offer if it meets every condition. You need to see which instruction you’re giving before you tap.</p>
+<p>The Agent Payments Protocol makes a related distinction. A <em>closed mandate</em> specifies a transaction. An <em>open mandate</em> gives an agent conditions for choosing one. I’m borrowing that distinction for a free hold.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<section id="same-flight-same-price" class="level3">
+<h3 class="anchored" data-anchor-id="same-flight-same-price">Same flight, same price</h3>
+<p>Go back to €180. This time the airline will save the seats for ten minutes, but it can change the price while you decide.</p>
+<p>During a mouse press on my test page, I changed “€180 fixed for 10 minutes” above the button to “€180, price can change”. I gave the new proposal a different reference.</p>
+<p>The button said <strong>Hold 3&nbsp;PM</strong> at the press and at the click. Comparing the words would have let it through. Comparing the proposals caught the change.</p>
+<p>Duffel’s booking guide gives the price guarantee its own expiry time. When that field is empty, the airline can keep the seats for you and still change the fare.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p><strong>You asked the airline to hold two things. The seats and the price.</strong></p>
+<p>I’d disable the old button. A hold without a price guarantee needs its own proposal and your approval.</p>
+</section>
+</section>
+<section id="where-should-we-check-the-terms" class="level2 compact-tables page-columns page-full">
+<h2 class="compact-tables anchored" data-anchor-id="where-should-we-check-the-terms">Where should we check the terms?</h2>
+<p>Let’s use your second instruction. You’re happy to let the agent choose a qualifying offer.</p>
+<p>I set up a small airline in SQLite. There are two seats left on Friday’s 3&nbsp;PM flight. The trip service can read the latest offer. The airline can replace it before the request for a hold arrives. Each new offer gets a new ID. The airline refuses requests for old offers and takes no seats.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>I gave the airline three offers for the same flight. Each would hold the same two seats free for ten minutes.</p>
+<ul>
+<li><strong>A</strong> is the one on your screen. €180 guaranteed for ten minutes.</li>
+<li><strong>B</strong> costs €170, also guaranteed for ten minutes.</li>
+<li><strong>C</strong> shows €180. Only the seats are guaranteed.</li>
+</ul>
+<p>Suppose proposal <strong>31</strong> contains your rule. Can we keep 31 fixed and replace A with B? Yes. <strong>31 records what you allowed. B names one way to do it.</strong> C falls outside your rule.</p>
+<p>In one run the trip service read A and checked all your conditions. Then the airline replaced A with C. The service asked for a hold on the <strong>flight</strong>. The airline held the seats under C.</p>
+<p>The departure time was right. The fare in the airline’s record was right. If we’d checked only those two fields, we’d have marked the test as a success.</p>
+<section id="three-ways-to-ask-the-airline" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="three-ways-to-ask-the-airline">Three ways to ask the airline</h3>
+<p>I ran the same changes with three versions of the request.</p>
+<ol type="1">
+<li><strong>Flight.</strong> The trip service checks the terms and sends the flight number. The airline uses its current offer.</li>
+<li><strong>Offer.</strong> The service checks the same terms and sends the ID it checked. The airline accepts only that offer.</li>
+<li><strong>Rule.</strong> The service sends your conditions. The airline checks them when it takes the seats.</li>
+</ol>
+<p>First I changed the offer just <strong>before</strong> the service read it. Then I moved the change to just <strong>after</strong> the read, before the airline acted. The letters show which offer the airline actually held. A dash means no hold.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p><strong>A</strong> keeps €180 fixed. <strong>B</strong> keeps €170 fixed. <strong>C</strong> shows €180 and lets the price change.</p>
+</div></div><table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Flight</th>
+<th>Offer</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>None</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>B before</td>
+<td>B</td>
+<td>B</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>B after</td>
+<td>B</td>
+<td>—</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>C before</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>C after</td>
+<td><strong>C</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Look at the last two rows. All three designs can recognize a missing price guarantee. Only two protect you when it disappears <strong>after</strong> the service checks.</p>
+<p>Now look at <strong>B after</strong>. The service sent A because that’s what it checked. The airline had already replaced A with a cheaper offer. Sending the offer ID protected you from C. It also cost you a chance to take B.</p>
+<p>What if we always sent the ID you saw when you tapped? I tried that too. It missed B even when the new offer arrived <strong>before</strong> the service read it. We’d taken away a choice you’d given the agent.</p>
+</section>
+<section id="can-the-agent-try-again" class="level3">
+<h3 class="anchored" data-anchor-id="can-the-agent-try-again">Can the agent try again?</h3>
+<p>Go back to <strong>B after</strong>. The airline rejected A. We know for certain that we have no hold.</p>
+<p>I let the service read the current offer once more. If it still met the conditions, the service sent its ID. With those extra steps the offer design matched the rule design in <strong>all five rows</strong>.</p>
+<p>This matters if you’re building the trip service. The airline may already offer a way to accept a particular quote. It doesn’t have to understand every instruction you might give the agent. It does have to honor the terms of that quote or refuse it.</p>
+<p>Remember the timeout in Chapter 4. A refusal lets us try another offer here. Silence would leave the first hold unresolved.</p>
+<p>Now put two more travelers in the queue. They take the last two seats just after our first attempt if those seats are still free.</p>
+<p>I ran <strong>B after</strong> again. The airline that could check the rule held B for us. The airline that received the ID rejected A. By the time the agent looked for B, the seats were gone.</p>
+<p>I chose the order of events in all six cases. These runs don’t tell us how often another traveler will get there first.</p>
+</section>
+</section>
+<section id="what-id-build" class="level2">
+<h2 class="anchored" data-anchor-id="what-id-build">What I’d build</h2>
+<p>For two flights and a free hold, I’d give each flight its own button. I’d put the terms you’re approving next to it, including whether the agent can take a cheaper offer.</p>
+<p>If the airline already supports both requests at the same cost, I’d send the rule. It got B in the one case where the extra check came too late.</p>
+<p>If the airline accepts only specific offers, I’d use those before asking it to build anything new. The trip service can check a new condition, such as a baggage allowance, as long as the airline fixes that condition in the offer. I’d allow one more check after a definite refusal if your instruction permits it and there’s time left.</p>
+<p><img src="../styles/hold-choice.svg" class="img-fluid" alt="The agent recommends 9 AM. You choose 3 PM, with a price limit of €180 for ten minutes. The trip service sends offer B. The airline holds 3 PM at €170 and guarantees the fare for ten minutes."></p>
+<p>Here’s how I’d divide the work when the airline accepts specific offers.</p>
+<ul>
+<li><strong>The agent</strong> chooses what to check next. It can recommend 9&nbsp;AM while you’re deciding about 3&nbsp;PM.</li>
+<li><strong>The trip service</strong> prepares the proposals. The app builds the controls from them. When you tap, the service checks that the proposal is still open for you on this trip. It saves your instruction once.</li>
+<li><strong>The airline</strong> takes the seats only for the offer named in the request. I’d want the receipt to show the flight, seat count, total fare and when each guarantee ends.</li>
+</ul>
+<p>The model can suggest a different offer. It can’t supply a new approval or raise your limit. If the airline accepts only a flight number and applies whatever terms are current, I’d show you the flight and leave the hold to the airline’s own app.</p>
+<div class="definition">
+<p>Chapter 2 asked how much control you have. Here’s one test of <strong>controllability</strong>. A traveler chooses 3&nbsp;PM under the €180 rule. Check every hold the airline created for that request. I want zero holds outside those terms. Then count the cases where the app missed an acceptable offer that the airline could have held when the request arrived.</p>
+</div>
+<p>That second count tells me what we could gain by moving the check to the airline. I’d need the airline’s own records to measure it.</p>
+</section>
+<section id="for-discussion" class="level2">
+<h2 class="anchored" data-anchor-id="for-discussion">For discussion</h2>
+<p>You’ve chosen the afternoon flight. The trip service has your instruction. It can still stop before sending anything to the airline.</p>
+<p>Your sister sends you a message.</p>
+<blockquote class="blockquote">
+<p>My train’s running late. They think we’ll get there at 2:30.</p>
+</blockquote>
+<p>Boarding closes at 2:20. The estimate could change. There’s another train she might catch.</p>
+<p>You read the message. The agent can’t see it.</p>
+<p>Would you want it to hold the seats? I would. The hold is free, and it gives you ten minutes to call her.</p>
+<p>Now change just one thing. You and your sister have shared train updates with the agent for this trip. It gets the same estimate before it sends the request.</p>
+<p>I’d still hold the seats and warn you immediately. You gave permission for a free hold, and you still have a way to make the flight. I’d stop if you’d said “only if her train is on time.”</p>
+<p>There’s a cost to my choice. Two other travelers could be ready to pay for those last seats while you work out whether you can use them.</p>
+<div class="discussion">
+<p><strong>When the agent learns that a flight you chose may no longer work, should it pause for another answer even if waiting could cost you the seats?</strong></p>
+</div>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>I used Playwright 1.64.1 with Chromium 156.0.8078.4 offline. The test read the button text and proposal reference at the start of the press and in the click handler. I varied the order of the events, with three input methods, three timings and two layouts. The page didn’t send requests to a service. I measured no human response times and used no physical phone.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>W3C, <a href="https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html#intent"><em>Understanding Pointer Cancellation</em>, “Intent”</a>. The guidance discusses letting people move off a target before completing a click. I recorded the initial press for comparison and waited for the click to act.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Philippe Schmid, Sylvain Malacria, Andy Cockburn and Mathieu Nancel, <a href="https://doi.org/10.1145/3379337.3415883"><em>Interaction Interferences</em>, UIST 2020</a>, <a href="https://www.academia.edu/90888273/Interaction_Interferences_Implications_of_Last_Instant_System_State_Changes">Figures 5, 7 and 9</a>. For a successful stop, the time of the click that would have happened can only be estimated. The paper discusses the uncertainty in that estimate.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Alice Loizeau, Sylvain Malacria and Mathieu Nancel, <a href="https://doi.org/10.1145/3660338"><em>GUI Behaviors to Minimize Pointing-Based Interaction Interferences</em></a>. See the <a href="https://aliceloizeau.fr/projects/#video-container">demonstrations of “Away” and “Freeze” on Loizeau’s project page</a>. The two flight buttons are our example.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Microsoft Agent Framework, <a href="https://github.com/microsoft/agent-framework/blob/91ca7fdb65e3b959d1d25a20c81b14070f30da52/python/packages/core/tests/core/test_harness_tool_approval.py#L346-L379">test setup</a> and <a href="https://github.com/microsoft/agent-framework/blob/91ca7fdb65e3b959d1d25a20c81b14070f30da52/python/packages/core/tests/core/test_harness_tool_approval.py#L426-L484">approval sequence and assertions</a>. I ran the two variants of <code>test_changed_hidden_snapshot_requires_visible_second_approval</code> with the project’s <a href="https://github.com/microsoft/agent-framework/blob/91ca7fdb65e3b959d1d25a20c81b14070f30da52/python/packages/core/tests/core/conftest.py#L147-L174">mock client</a>, Python 3.14.9 and <a href="https://pypi.org/project/agent-framework-core/1.18.0/">agent-framework-core 1.18.0</a>. The variable store used here was experimental.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Agent Payments Protocol, <a href="https://ap2-protocol.org/ap2/agent_authorization/#mandate-structure">“Mandate Structure”</a> and <a href="https://ap2-protocol.org/ap2/agent_authorization/#verification-and-processing-rules">“Verification and Processing Rules”</a>. We use the distinction between choosing a transaction and setting limits on a future choice. Our airline doesn’t implement the protocol.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Duffel, <a href="https://duffel.com/docs/guides/holding-orders-and-paying-later#how-does-the-price-guarantee-work"><em>Holding Orders and Paying Later</em>, “How does the price guarantee work?”</a>. Our three offers, their prices, the ten-minute duration and the airline operations below are fictional.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>I ran the comparison on SQLite 3.46.1 and 3.53.1. One connection read the offer. A second changed it and ran the conditional update on the row for the last two seats. Each statement committed separately. See <a href="https://www.sqlite.org/isolation.html"><em>Isolation in SQLite</em></a>. I controlled the order, with no live airline, model or payment.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script>
+// The menu button already announces the sidebar state. Its two extra touch
+// targets (the repeated title and the backdrop) have no keyboard action.
+for (const target of document.querySelectorAll(
+  ".quarto-secondary-nav a[data-bs-toggle='collapse'], #quarto-sidebar-glass"
+)) {
+  target.setAttribute("aria-hidden", "true");
+}
+document.querySelector(".quarto-secondary-nav-title .quarto-section-identifier")?.removeAttribute("id");
+
+// Keep the section links available when Quarto hides the right margin.
+const sectionLinks = document.querySelectorAll("#TOC a.nav-link");
+if (sectionLinks.length) {
+  const sections = document.createElement("div");
+  sections.className = "mobile-sections";
+  const title = document.createElement("h2");
+  title.textContent = document.querySelector("#toc-title").textContent;
+  sections.append(title);
+  for (const link of sectionLinks) {
+    const item = document.createElement("a");
+    item.href = link.hash;
+    item.textContent = link.textContent;
+    sections.append(item);
+  }
+  const sidebar = document.querySelector("#quarto-sidebar");
+  sidebar.querySelector(".sidebar-menu-container").append(sections);
+  sections.addEventListener("click", event => {
+    if (event.target.closest("a") && sidebar.classList.contains("show")) {
+      document.querySelector(".quarto-btn-toggle").click();
+    }
+  });
+}
+
+// Preserve table headers for readers when the rows stack on small screens.
+for (const table of document.querySelectorAll("main table")) {
+  if (table.closest(".compact-tables")) continue;
+  if (table.tHead?.rows.length !== 1 || table.tBodies.length !== 1 ||
+      table.querySelector("[colspan], [rowspan]")) continue;
+  const headers = table.tHead.rows[0].cells;
+  const rows = [...table.tBodies[0].rows];
+  if (rows.some(row => row.cells.length !== headers.length)) continue;
+  for (const row of rows) {
+    for (const cell of row.cells) {
+      cell.dataset.column = headers[cell.cellIndex].textContent;
+    }
+  }
+  table.classList.add("stacked");
+}
+
+for (const link of document.querySelectorAll(".footnote-ref")) {
+  link.setAttribute("aria-label", "Source " + link.textContent);
+}
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/09-who-recommended-the-3-pm-flight.html" class="pagination-link" aria-label="Who Recommended the 3&nbsp;PM Flight?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Who Recommended the 3&nbsp;PM Flight?</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
