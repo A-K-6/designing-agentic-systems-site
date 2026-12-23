@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="299" viewBox="0 0 420 242" role="img" aria-labelledby="title description">
+  <title id="title">The two checks fall on opposite sides of a flight change</title>
+  <desc id="description">Before one passenger moves to 3 PM, the assistant reads one seat at 9 AM and misses two at 3 PM. After the move it reads one at 3 PM and misses two at 9 AM.</desc>
+  <rect width="420" height="242" rx="7" fill="#eef3ef"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="21" text-anchor="middle" fill="#202e34">
+    <g font-weight="bold">
+      <text x="164" y="30">9 AM</text>
+      <text x="332" y="30">3 PM</text>
+    </g>
+    <g fill="#425550" font-size="18" font-weight="bold" text-anchor="start">
+      <text x="12" y="74">Before</text>
+      <text x="12" y="204">After</text>
+    </g>
+    <g stroke="#983d24" fill="#fffdf8" stroke-width="2">
+      <rect x="90" y="44" width="148" height="47" rx="6"/>
+      <rect x="258" y="174" width="148" height="47" rx="6"/>
+    </g>
+    <g fill="#983d24">
+      <text x="164" y="75">Saw 1 seat</text>
+      <text x="332" y="205">Saw 1 seat</text>
+    </g>
+    <g fill="#12645f" font-weight="bold">
+      <text x="332" y="75">2 seats</text>
+      <text x="164" y="205">2 seats</text>
+    </g>
+    <rect x="8" y="110" width="404" height="44" rx="5" fill="#174c4b"/>
+    <text x="210" y="139" fill="#fff" font-weight="bold" font-size="19">Passenger moves from 9 AM to 3 PM</text>
+  </g>
+</svg>
