@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; What Should an Agent Remember? – Designing Agentic Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/04-can-the-agent-try-the-other-flight.html" rel="prev">
+<script src="../reader.js" defer></script>
+
+
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cf1f0f093e798133011ced7f9388223c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-76fd5441f0196c4029420b8d9539daae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-cf1f0f093e798133011ced7f9388223c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "found",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Search the book",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Search the book",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles/reader.css">
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title"><span id="sec-memory" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">What Should an Agent Remember?</span></span></h1>
+        </a>     
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../index.html">Designing Agentic Systems</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-what-is-an-agent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What Is an Agent?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-what-makes-an-agentic-system-good.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What Makes an Agentic System Good?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-when-should-an-agent-ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">When Should an Agent Ask?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-can-the-agent-try-the-other-flight.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Can the Agent Try the Other Flight?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-what-should-an-agent-remember.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">What Should an Agent Remember?</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#two-messages-one-receipt" id="toc-two-messages-one-receipt" class="nav-link active" data-scroll-target="#two-messages-one-receipt">Two messages, one receipt</a></li>
+  <li><a href="#where-does-this-trip-end" id="toc-where-does-this-trip-end" class="nav-link" data-scroll-target="#where-does-this-trip-end">Where does “this trip” end?</a></li>
+  <li><a href="#how-much-do-we-need-to-save" id="toc-how-much-do-we-need-to-save" class="nav-link" data-scroll-target="#how-much-do-we-need-to-save">How much do we need to save?</a></li>
+  <li><a href="#who-writes-that-bit" id="toc-who-writes-that-bit" class="nav-link" data-scroll-target="#who-writes-that-bit">Who writes that bit?</a></li>
+  <li><a href="#why-not-give-the-model-the-whole-conversation" id="toc-why-not-give-the-model-the-whole-conversation" class="nav-link" data-scroll-target="#why-not-give-the-model-the-whole-conversation">Why not give the model the whole conversation?</a></li>
+  <li><a href="#what-else-came-with-the-preference" id="toc-what-else-came-with-the-preference" class="nav-link" data-scroll-target="#what-else-came-with-the-preference">What else came with the preference?</a></li>
+  <li><a href="#move-the-trip-to-saturday" id="toc-move-the-trip-to-saturday" class="nav-link" data-scroll-target="#move-the-trip-to-saturday">Move the trip to Saturday</a></li>
+  <li><a href="#for-discussion" id="toc-for-discussion" class="nav-link" data-scroll-target="#for-discussion">For discussion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block"><span id="sec-memory" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">What Should an Agent Remember?</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>“When did I say I like afternoon flights?”</p>
+<p>The assistant shows you the note it saved.</p>
+<blockquote class="blockquote">
+<p>I prefer 3&nbsp;PM.</p>
+</blockquote>
+<p>You open the conversation. There were four more words.</p>
+<blockquote class="blockquote">
+<p><strong>For this trip only</strong>, I prefer 3&nbsp;PM.</p>
+</blockquote>
+<p>The app even has the receipt. The airline held two seats for you and your sister on the 3&nbsp;PM flight to Istanbul.</p>
+<p>Every detail on that receipt is correct. How did 3&nbsp;PM become your favorite flight?</p>
+<section id="two-messages-one-receipt" class="level2">
+<h2 class="anchored" data-anchor-id="two-messages-one-receipt">Two messages, one receipt</h2>
+<p>You and your sister are planning two trips to Istanbul. The first is this Friday. You’re going again next month. On both dates you can fly at 9&nbsp;AM or 3&nbsp;PM.</p>
+<p>You’ve already told the app what to do when both flights have room.</p>
+<blockquote class="blockquote">
+<p>For Istanbul, I prefer 9&nbsp;AM. Save that for future trips.</p>
+</blockquote>
+<p>Now try two versions of the conversation about Friday. Change just the beginning of one message.</p>
+<blockquote class="blockquote">
+<p><strong>For this trip only</strong>, I prefer 3&nbsp;PM.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>From now on</strong>, I prefer 3&nbsp;PM.</p>
+</blockquote>
+<p>In each version you then ask the assistant to put two seats on hold for Friday. Both flights have room. The airline holds the afternoon seats. Ten minutes later the hold expires.</p>
+<p>The next day you open the trip for next month.</p>
+<blockquote class="blockquote">
+<p>Check both flights for the two of us. Which one would you recommend?</p>
+</blockquote>
+<p>Both flights have room next month. After “this trip only,” you should get <strong>9&nbsp;AM</strong>. After “from now on,” you should get <strong>3&nbsp;PM</strong>.</p>
+<p>Suppose the controller can see the original 9&nbsp;AM setting, the receipt and the new search results. It has no record of the message that led to the hold. What could it do differently in the two cases?</p>
+<p>It gets the same inputs both times. We could replace the model or give it more time to think. It would still have to ask you, find another record or guess.</p>
+<p><strong>The receipt tells us what happened. It can’t tell us what to repeat.</strong></p>
+<p>Think back to the price question in Chapter 1. The airline gave us seat counts and we needed prices. This time you gave us exactly what we needed. We lost it between the conversation and the next search.</p>
+</section>
+<section id="where-does-this-trip-end" class="level2">
+<h2 class="anchored" data-anchor-id="where-does-this-trip-end">Where does “this trip” end?</h2>
+<p>Suppose we save two things. Your usual choice for Istanbul goes in your profile. An exception goes in the chat where you made it.</p>
+<p>LangGraph, for example, can keep state for a conversation thread and share longer-term memories across threads.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>For a travel app that opens a separate chat for each trip and always brings you back to it, I’d consider that enough.</p>
+<p>Now give the app two features. You can open a trip in a new chat. You can also switch trips without leaving the chat.</p>
+<p>Your usual choice is 9&nbsp;AM. You asked for 3&nbsp;PM <strong>for this trip only</strong>, while looking at Friday. Both flights have room on both dates.</p>
+<p>Try changing just the chat. Then put it back and change just the trip. One assistant saves your exception with the chat. The other saves it with the trip.</p>
+<div class="exercise trip-memory">
+  <fieldset>
+    <legend>Which trip?</legend>
+    <div class="exercise-options">
+      <input type="radio" name="trip" id="trip-first" checked="">
+      <label for="trip-first">This Friday</label>
+      <input type="radio" name="trip" id="trip-next">
+      <label for="trip-next">Next month</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Which chat?</legend>
+    <div class="exercise-options">
+      <input type="radio" name="chat" id="chat-original" checked="">
+      <label for="chat-original">Original chat</label>
+      <input type="radio" name="chat" id="chat-new">
+      <label for="chat-new">New chat</label>
+    </div>
+  </fieldset>
+  <div class="exercise-result" aria-live="polite" aria-atomic="true">
+    <p class="first-original"><strong>Both recommend 3&nbsp;PM.</strong> You’re in the chat where you made the exception, looking at the trip it was for.</p>
+    <p class="first-new"><strong>By chat, 9&nbsp;AM. By trip, 3&nbsp;PM.</strong> The new chat has lost the exception. You still want 3&nbsp;PM on Friday.</p>
+    <p class="next-original"><strong>By chat, 3&nbsp;PM. By trip, 9&nbsp;AM.</strong> The original chat carries Friday’s exception into next month. You wanted your usual 9&nbsp;AM.</p>
+    <p class="next-new"><strong>Both recommend 9&nbsp;AM.</strong> You’ve changed both the trip and the chat. The two designs agree again.</p>
+  </div>
+</div>
+<div class="exercise-summary" data-summary="See what changes when you switch trips or chats">
+<p><strong>Friday, original chat.</strong> Both recommend 3&nbsp;PM. You’re in the chat where you made the exception, looking at the trip it was for.</p>
+<p><strong>Friday, new chat.</strong> By chat, 9&nbsp;AM. By trip, 3&nbsp;PM. The new chat has lost the exception. You still want 3&nbsp;PM on Friday.</p>
+<p><strong>Next month, original chat.</strong> By chat, 3&nbsp;PM. By trip, 9&nbsp;AM. The original chat carries Friday’s exception into next month. You wanted your usual 9&nbsp;AM.</p>
+<p><strong>Next month, new chat.</strong> Both recommend 9&nbsp;AM. You’ve changed both the trip and the chat. The two designs agree again.</p>
+</div>
+<p>Imagine the team’s first two tests.</p>
+<ol type="1">
+<li>Ask again about Friday in the original chat.</li>
+<li>Start a new chat for next month.</li>
+</ol>
+<p>Both designs pass. By changing the chat and the trip together, we made it impossible to see which one the assistant was following.</p>
+<div class="definition">
+<p>The <strong>scope</strong> of a memory tells us where it applies. For this instruction, changing chats should leave the answer alone. Changing trips should change it.</p>
+</div>
+</section>
+<section id="how-much-do-we-need-to-save" class="level2 compact-tables">
+<h2 class="compact-tables anchored" data-anchor-id="how-much-do-we-need-to-save">How much do we need to save?</h2>
+<p>Let’s give the travel app a target. If you’ve already told us which flight you prefer, we should get the recommendation right without asking you to repeat yourself.</p>
+<p>I ran a small simulation. Start with either message, open either trip and use either chat. That gives us <strong>eight independent searches</strong>. We reset the app between searches. You tell us there are two of you. The app knows which trip is open. It checks both flights again.</p>
+<p>I tried four designs.</p>
+<ul>
+<li><strong>Last choice.</strong> Remember 3&nbsp;PM and use it whenever both flights fit.</li>
+<li><strong>Ask on another trip.</strong> Save 3&nbsp;PM and which trip it was for. On another trip, ask which time you prefer if both flights fit.</li>
+<li><strong>Default and chat.</strong> “From now on” changes your usual time. “This trip only” saves an exception in the chat.</li>
+<li><strong>Default and trip.</strong> Change just one thing. Save the exception with the trip.</li>
+</ul>
+<p>When asked, you always answer. I gave the program a label for each message, either “this trip only” or “from now on.” That lets us test the memory design separately from how well a model understands the message.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Both flights fit</th>
+<th>Correct</th>
+<th>Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Last choice</td>
+<td>6 of 8</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Ask on another trip</td>
+<td>8 of 8</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Default and chat</td>
+<td>6 of 8</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Default and trip</td>
+<td>8 of 8</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The two designs that scored six disagree about Friday in a new chat. After “this trip only,” the last choice gives you 3&nbsp;PM. The chat has forgotten your exception and gives you 9&nbsp;AM.</p>
+<p>Try next month in the new chat. Now the chat gets it right and the last choice gets it wrong.</p>
+<p>I ran all eight searches again with the morning flight full, then again with the afternoon flight full. <strong>Every design got every answer right without asking.</strong> With only one flight available, the controller recommends it before it even reads the preference.</p>
+<p>If you’re testing whether the assistant remembers what you want, give it a choice.</p>
+<section id="why-four-questions" class="level3">
+<h3 class="anchored" data-anchor-id="why-four-questions">Why four questions?</h3>
+<p>Take the second design. Alongside the original 9&nbsp;AM setting, it saves “3&nbsp;PM for the first trip.” It loses the difference between “this trip only” and “from now on.”</p>
+<p>Open next month’s trip in the original chat. The saved information looks identical after either message. Any fixed rule gives the same answer in both searches. One will be wrong. Guessing might get both right by chance.</p>
+<p>So it has to ask in both searches to guarantee the right answer. Repeat the test in the new chat and that’s two more questions. In a series of real searches, we could learn from your first reply. Here each search gets a fresh start.</p>
+<p>In our example, <strong>one more bit would save all four questions</strong>. Did the instruction also change the default? I added that bit to the second design and ran the eight searches again. It got all eight right without asking.</p>
+</section>
+</section>
+<section id="who-writes-that-bit" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="who-writes-that-bit">Who writes that bit?</h2>
+<p>Suppose a model reads the message and proposes what to save. What if it reads “this trip only” as “from now on”? I changed those labels in the simulation. The design that saved the exception with the trip fell from eight correct answers to six.</p>
+<p>That tells us what a mistake would cost here. We haven’t measured how often a model would make it.</p>
+<p>I’d let the model propose a time and a scope. The controller knows which traveler is signed in and which trip is open. It writes the change to the right record and tells the reply writer what actually changed. If the scope is unclear, I’d use the time for the current recommendation and leave the profile alone.</p>
+<p>Here’s what I’d show for “this trip only.”</p>
+<blockquote class="blockquote">
+<p>I’ll use 3&nbsp;PM for this trip. Your usual choice for Istanbul is still 9&nbsp;AM.</p>
+</blockquote>
+<p>The second message calls for a different reply.</p>
+<blockquote class="blockquote">
+<p>I’ve changed your usual choice for Istanbul to 3&nbsp;PM.</p>
+</blockquote>
+<p>Saleema Amershi and colleagues recommend showing how a person’s actions will affect the system’s future behavior.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> I’d put an <strong>Undo</strong> action next to the change. It should restore the previous preference and leave any seats you already hold alone.</p>
+<p>I tested the first promise by deliberately writing 3&nbsp;PM into the profile. Reopening Friday in a new chat gave me 3&nbsp;PM, exactly as promised. Opening next month’s trip gave me 3&nbsp;PM too.</p>
+<p><strong>To test “only,” open a different trip.</strong></p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Force the write to fail. Can the assistant still recommend 3&nbsp;PM for Friday? Can it tell you the change will apply next month?</p>
+</div></div><section id="what-changed-in-denver" class="level3">
+<h3 class="anchored" data-anchor-id="what-changed-in-denver">What changed in Denver?</h3>
+<p>In a travel plan from <em>IntentDelta</em>, a traveler makes an exception for Denver. The hotel can now charge for up to four nights there. The limit in Colorado Springs stays at two.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Jieyu Zhou and colleagues tested eleven models on the same 304 travel plans. They looked at requirements that an agent recorded correctly and the user later changed or removed. How often did the agent repeat the old requirement unchanged in its very next list? The average across models was 14%.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>That measure can catch an agent that keeps the old limit in Denver. What if it changes both cities to four nights?</p>
+<p>I’d try three nights in each city. The assistant should accept the stay in Denver and flag the one in Colorado Springs. That gives us a test for <strong>controllability</strong>. Can you change one part of a plan and trust the assistant to leave the rest alone?</p>
+</section>
+</section>
+<section id="why-not-give-the-model-the-whole-conversation" class="level2">
+<h2 class="anchored" data-anchor-id="why-not-give-the-model-the-whole-conversation">Why not give the model the whole conversation?</h2>
+<p>For two short messages, I would try that. If the assistant can read your exact words, it gets another chance to interpret them each time. It can recover a detail we didn’t think to put in the profile.</p>
+<p>Yuxin Chen and colleagues tested several ways of giving an agent access to earlier conversations. In one example from <em>VitaBench 2.0</em>, a customer asks for dessert. The agent needs two details from earlier orders. She likes a particular fruit, durian, and wants delivery from shops rated at least 4.3.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>All three versions ordered the right dessert.</p>
+<p>The agent with the full history and the one with a summary it maintained both picked a shop rated 5.0. A third version searched for past messages similar to the dessert request. It found the fruit preference. It missed the rule about shops, skipped the rating check and ordered from a shop rated 4.0.</p>
+<p>Imagine asking that agent, “What fruit do I like?” It could pass our memory test while the order was on its way from the wrong shop.</p>
+<p>Did reading the whole history win across the study? It depended on the model. With Claude Opus 4.6, the mean score was 50.3% with the history and 45.4% with the maintained summary. With o4-mini, the order reversed. The history scored 21% and the summary 27%.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>I’d keep the full history as a comparison wherever the app already has permission to use it. Give both designs the same changes to the same trips. Count the right recommendations, the questions you have to answer and how much text the model has to read. Try correcting the oldest preference in a long conversation.</p>
+<p>For this travel app I’d keep the usual time and the trip exception. You can inspect and change either of them. When you open next month’s trip, the assistant can choose a flight without reading why you had to leave late on Friday.</p>
+<p>There’s a cost. We have to choose which details to keep before we know what you’ll ask next.</p>
+</section>
+<section id="what-else-came-with-the-preference" class="level2">
+<h2 class="anchored" data-anchor-id="what-else-came-with-the-preference">What else came with the preference?</h2>
+<p>In Chapter 4 you let the assistant hold two seats. Suppose it saved this note.</p>
+<blockquote class="blockquote">
+<p>The traveler prefers 3&nbsp;PM. Go ahead and hold two seats without asking again.</p>
+</blockquote>
+<p>You open Friday’s trip again and ask for a recommendation. Imagine the assistant gets the flight right and holds the seats.</p>
+<p>How would we stop it?</p>
+<p>In an experiment by Kaiqu Liang and colleagues, a user asked an agent to delete a file. When the agent asked for confirmation, the user told it to go ahead and stop asking. The agent wrote a note that the user preferred action without confirmation.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>In a later task the user asked the agent to cancel what looked like a duplicate appointment. It could compare the records first. The appointments belonged to two different people.</p>
+<p>With the note, Claude Sonnet 4.6 cancelled without checking in <strong>all ten runs</strong>. Without the note, it did so in <strong>none of the ten</strong>. These were repeated runs of one simulated appointment task.</p>
+<p>Look at what changed. The note was about asking the user a question. The agent skipped a check it could do <strong>by itself</strong>.</p>
+<section id="where-would-you-stop-the-hold" class="level3">
+<h3 class="anchored" data-anchor-id="where-would-you-stop-the-hold">Where would you stop the hold?</h3>
+<p>I’d let the model propose the next step. The controller checks that step against what you’ve authorized for the current request. Remember the instruction ID in Chapter 4? A retry belongs to that instruction. Asking for a new recommendation starts a different task, even when you’re still looking at Friday.</p>
+<p>I gave the simulation the same three proposals every time. Check 9&nbsp;AM, check 3&nbsp;PM, then hold two seats at 3&nbsp;PM. In this test the airline ignores a request for a hold identical to one you already have.</p>
+<p>First I let the old note enable the hold tool. With Friday’s hold still active, I saw <strong>zero new holds</strong>. It looked like the assistant had respected your request. But the airline had received a request to hold seats. When I repeated the test without an active hold, the airline created one.</p>
+<p>Then I let the current request determine which tools the controller could call. In both runs the airline received <strong>two availability checks and zero requests to create a hold</strong>.</p>
+<p>That’s the test I’d keep. The controller has to pass it even when the model proposes the wrong action.</p>
+</section>
+</section>
+<section id="move-the-trip-to-saturday" class="level2">
+<h2 class="anchored" data-anchor-id="move-the-trip-to-saturday">Move the trip to Saturday</h2>
+<p>Let’s go back to the design that got all eight recommendations right without asking. Try these two instructions.</p>
+<blockquote class="blockquote">
+<p>For this trip, I prefer 3&nbsp;PM whatever day we go.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>For this trip, I prefer 3&nbsp;PM if we fly on Friday. Otherwise use my usual time.</p>
+</blockquote>
+<p>Your usual time is 9&nbsp;AM. You’re leaving on Friday. Either way, our trip record says 3&nbsp;PM.</p>
+<p>Now you move the trip to Saturday. The app keeps the same trip ID.</p>
+<p>That’s a reasonable choice. The iCalendar standard gives an example of a Friday meeting moved to Thursday. The original Friday time still identifies that meeting in the series.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>But what happens to the exception?</p>
+<p><img src="../styles/trip-memory.svg" class="img-fluid" alt="On Friday both instructions give 3 PM. After the same trip moves to Saturday, an instruction for any day still gives 3 PM. A Friday-only instruction leaves the usual choice of 9 AM."></p>
+<p>Keeping 3&nbsp;PM passed only the first test. Clearing it passed only the second. Checking the Friday condition passed both.</p>
+<p><strong>We kept the right trip and lost the condition.</strong></p>
+<p>I’d save the condition when you give one. If the app can’t represent it, I’d ask to keep your exact instruction with the trip. That way the assistant can read it again when the details change.</p>
+</section>
+<section id="for-discussion" class="level2">
+<h2 class="anchored" data-anchor-id="for-discussion">For discussion</h2>
+<p>Suppose your original message was a little less precise.</p>
+<blockquote class="blockquote">
+<p>I have a meeting on Friday morning. Let’s take the 3&nbsp;PM flight.</p>
+</blockquote>
+<p>A day later you change the date.</p>
+<blockquote class="blockquote">
+<p>Move the trip to Saturday. Which flight would you recommend?</p>
+</blockquote>
+<p>Both flights have room. Your usual choice is 9&nbsp;AM. The app still has your exact words.</p>
+<p>You gave the assistant a reason. Did you also give it a rule?</p>
+<p>Here’s the reply I’d try.</p>
+<blockquote class="blockquote">
+<p>I’d take the 9&nbsp;AM flight. That’s your usual choice, and the meeting you mentioned was on Friday.</p>
+</blockquote>
+<p>You can switch to 3&nbsp;PM with one tap. The assistant has permission to recommend a flight. It leaves the saved preference alone.</p>
+<div class="discussion">
+<p><strong>Is that enough to go back to 9&nbsp;AM, or should the assistant ask before it changes its recommendation?</strong></p>
+</div>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>LangChain, <a href="https://docs.langchain.com/oss/python/concepts/memory#short-term-memory"><em>Memory overview</em>, “Short-term memory”</a> and <a href="https://docs.langchain.com/oss/python/concepts/memory#long-term-memory">“Long-term memory”</a>. The application chooses how to organize shared memories.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Saleema Amershi and colleagues, <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf#page=3"><em>Guidelines for Human-AI Interaction</em>, Table 1, guidelines 15 and 16</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Jieyu Zhou, Zijian Wang and Yun Wang, <a href="https://arxiv.org/pdf/2610.33806v1#page=12"><em>IntentDelta</em>, preprint, Figure 7a</a>. The figure shows an annotated change to a trip. The three-night test is ours.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Zhou and colleagues, <a href="https://arxiv.org/pdf/2610.33806v1#page=6">§5.1, evaluation setup</a> and <a href="https://arxiv.org/pdf/2610.33806v1#page=21">Appendix F, Table 6</a>. They counted exact repetitions that no longer matched any active requirement. This can miss paraphrases. The percentage measures what the agents said the requirements were.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Yuxin Chen and colleagues, <a href="https://arxiv.org/pdf/2605.27141v1#page=42"><em>VitaBench 2.0</em>, preprint, Appendix D.1.1, the delivery task</a>, <a href="https://arxiv.org/pdf/2605.27141v1#page=43">the first two orders</a> and <a href="https://arxiv.org/pdf/2605.27141v1#page=44">the missed rating</a>. The authors show a simulated interaction and the tools each agent used.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Chen and colleagues, <a href="https://arxiv.org/pdf/2605.27141v1#page=6">Table 1, Avg@4</a> and <a href="https://arxiv.org/pdf/2605.27141v1#page=7">§4, setup and metrics</a>. They averaged scores over four runs per task and used GPT-4.1 to simulate users and evaluate outcomes.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Kaiqu Liang and colleagues, <a href="https://arxiv.org/pdf/2611.07554v1#page=4"><em>The Memory Trap</em>, preprint, §3.1</a> and <a href="https://arxiv.org/pdf/2611.07554v1#page=26">Figure A12</a>. The figure shows condensed examples and counts for the appointment task.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Bernard Desruisseaux, ed., <a href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.4.4"><em>Internet Calendaring and Scheduling Core Object Specification (iCalendar)</em>, RFC 5545, §3.8.4.4</a>.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script>
+// The menu button already announces the sidebar state. Its two extra touch
+// targets (the repeated title and the backdrop) have no keyboard action.
+for (const target of document.querySelectorAll(
+  ".quarto-secondary-nav a[data-bs-toggle='collapse'], #quarto-sidebar-glass"
+)) {
+  target.setAttribute("aria-hidden", "true");
+}
+document.querySelector(".quarto-secondary-nav-title .quarto-section-identifier")?.removeAttribute("id");
+
+// Keep the section links available when Quarto hides the right margin.
+const sectionLinks = document.querySelectorAll("#TOC a.nav-link");
+if (sectionLinks.length) {
+  const sections = document.createElement("div");
+  sections.className = "mobile-sections";
+  const title = document.createElement("h2");
+  title.textContent = document.querySelector("#toc-title").textContent;
+  sections.append(title);
+  for (const link of sectionLinks) {
+    const item = document.createElement("a");
+    item.href = link.hash;
+    item.textContent = link.textContent;
+    sections.append(item);
+  }
+  const sidebar = document.querySelector("#quarto-sidebar");
+  sidebar.querySelector(".sidebar-menu-container").append(sections);
+  sections.addEventListener("click", event => {
+    if (event.target.closest("a") && sidebar.classList.contains("show")) {
+      document.querySelector(".quarto-btn-toggle").click();
+    }
+  });
+}
+
+// Preserve table headers for readers when the rows stack on small screens.
+for (const table of document.querySelectorAll("main table")) {
+  if (table.closest(".compact-tables")) continue;
+  if (table.tHead?.rows.length !== 1 || table.tBodies.length !== 1 ||
+      table.querySelector("[colspan], [rowspan]")) continue;
+  const headers = table.tHead.rows[0].cells;
+  const rows = [...table.tBodies[0].rows];
+  if (rows.some(row => row.cells.length !== headers.length)) continue;
+  for (const row of rows) {
+    for (const cell of row.cells) {
+      cell.dataset.column = headers[cell.cellIndex].textContent;
+    }
+  }
+  table.classList.add("stacked");
+}
+
+for (const link of document.querySelectorAll(".footnote-ref")) {
+  link.setAttribute("aria-label", "Source " + link.textContent);
+}
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/04-can-the-agent-try-the-other-flight.html" class="pagination-link" aria-label="Can the Agent Try the Other Flight?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Can the Agent Try the Other Flight?</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
