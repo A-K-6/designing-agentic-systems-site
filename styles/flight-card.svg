@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="307" viewBox="0 0 420 248" role="img" aria-labelledby="title description">
+  <title id="title">Two possible headings, one saved card</title>
+  <desc id="description">At nine seconds the heading over 3 PM could be Option or Recommended. At thirteen seconds the same card shows Recommended above 9 AM in both searches.</desc>
+  <rect width="420" height="248" rx="8" fill="#eef3ef"/>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#202e34">
+    <g font-size="18" font-weight="bold" fill="#425550">
+      <text x="102" y="30">9 seconds</text>
+      <text x="318" y="30">13 seconds</text>
+    </g>
+    <g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M183 86 C204 86 200 138 224 138 M183 190 C204 190 200 138 224 138 M217 132 L224 138 217 144" stroke="#425550"/>
+    </g>
+    <rect x="14" y="47" width="169" height="78" rx="7" stroke="#12645f" stroke-width="2" fill="#fffdf8"/>
+    <rect x="14" y="151" width="169" height="78" rx="7" stroke="#983d24" stroke-width="2" fill="#fffdf8"/>
+    <rect x="230" y="99" width="177" height="78" rx="7" fill="#174c4b"/>
+    <g font-size="17" font-weight="bold">
+      <text x="98.5" y="76" fill="#12645f">Option</text>
+      <text x="98.5" y="180" fill="#983d24">Recommended</text>
+      <text x="318.5" y="128" fill="#fff">Recommended</text>
+    </g>
+    <g font-size="26">
+      <text x="98.5" y="109">3 PM</text>
+      <text x="98.5" y="213">3 PM</text>
+      <text x="318.5" y="161" fill="#fff">9 AM</text>
+    </g>
+  </g>
+</svg>
