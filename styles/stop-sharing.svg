@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="326" viewBox="0 0 520 326" role="img" aria-labelledby="title description">
+  <title id="title">Two alerts at 12:01</title>
+  <desc id="description">In the first case a post is already on the trip when sharing stops. In the second the worker checked permission before noon but the post appeared after Stop. The notifications look identical.</desc>
+  <rect width="520" height="326" rx="8" fill="#eef3ef"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#202e34">
+    <g font-size="21" font-weight="bold">
+      <text x="116" y="34" fill="#12645f">Late alert</text>
+      <text x="404" y="34" fill="#983d24">Late post</text>
+    </g>
+    <g fill="none" stroke-width="2.5">
+      <path d="M116 88v187m-7-8 7 8 7-8" stroke="#12645f"/>
+      <path d="M404 88v187m-7-8 7 8 7-8" stroke="#983d24"/>
+    </g>
+    <g fill="#fffdf8" stroke-width="1.5">
+      <rect x="26" y="54" width="180" height="46" rx="6" stroke="#76a5a0"/>
+      <rect x="314" y="54" width="180" height="46" rx="6" stroke="#c6907a"/>
+      <rect x="314" y="198" width="180" height="46" rx="6" stroke="#c6907a"/>
+    </g>
+    <text x="116" y="84">Post added</text>
+    <text x="404" y="84">Sharing is on</text>
+    <text x="404" y="228">Post added</text>
+    <g font-size="17" font-weight="bold" fill="#425550">
+      <text x="260" y="83">11:59</text>
+      <text x="260" y="227">12:00:30</text>
+    </g>
+    <rect x="9" y="127" width="502" height="44" rx="5" fill="#174c4b"/>
+    <text x="260" y="156" font-weight="bold" fill="#fff">12:00 · Sharing stops</text>
+    <text x="260" y="299" font-size="17" font-weight="bold" fill="#425550">12:01</text>
+    <text x="116" y="300">Alert on phone</text>
+    <text x="404" y="300">Alert on phone</text>
+  </g>
+</svg>
