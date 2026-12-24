@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="354" viewBox="0 0 550 354" role="img" aria-labelledby="title description">
+  <title id="title">Your agent waits in both runs</title>
+  <desc id="description">Sam holds the seats at noon in the first run. At 12:04 your agent sees no seats and stops. In the second run Sam waits too. Your agent sees both seats and gets the hold. You can pay at 12:13.</desc>
+  <rect width="550" height="354" rx="10" fill="#eef3ef"/>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#202e34">
+    <text x="275" y="35" font-size="22" font-weight="bold">Your agent waits in both runs</text>
+    <path d="M20 53H530" stroke="#b7c9c1"/>
+    <g font-size="20" font-weight="bold">
+      <text x="111" y="85">Sam uses Now</text>
+      <text x="439" y="85">Sam uses Wait</text>
+    </g>
+    <path d="M275 105V321" stroke="#97b1a6" stroke-width="2"/>
+    <path d="M111 138V163M439 138V163M111 241V274M439 241V274" stroke="#7f9e93" stroke-width="2"/>
+    <path d="M105 157L111 164L117 157M433 157L439 164L445 157M105 268L111 275L117 268M433 268L439 275L445 268" fill="none" stroke="#7f9e93" stroke-width="2"/>
+    <rect x="14" y="170" width="194" height="71" rx="7" fill="#fae4da"/>
+    <rect x="342" y="170" width="194" height="71" rx="7" fill="#d0e9df"/>
+    <g fill="#fffdf8" stroke="#b7c9c1">
+      <rect x="233" y="104" width="84" height="32" rx="16"/>
+      <rect x="233" y="189" width="84" height="32" rx="16"/>
+      <rect x="233" y="288" width="84" height="32" rx="16"/>
+    </g>
+    <g font-size="19">
+      <text x="275" y="127">12:00</text>
+      <text x="275" y="212">12:04</text>
+      <text x="275" y="311">12:13</text>
+      <text x="111" y="127">Sam holds both</text>
+      <text x="439" y="127">Both seats free</text>
+      <text x="111" y="198" font-size="21" font-weight="bold" fill="#923f24">0 seats free</text>
+      <text x="439" y="198" font-size="21" font-weight="bold" fill="#10554f">2 seats free</text>
+      <text x="111" y="226">You stop</text>
+      <text x="439" y="226">You get the hold</text>
+      <text x="111" y="299">Sam’s hold ended</text>
+      <text x="111" y="326" font-weight="bold" fill="#923f24">No booking</text>
+      <text x="439" y="299">Your hold lasts</text>
+      <text x="439" y="326" font-weight="bold" fill="#10554f">You pay €180</text>
+    </g>
+  </g>
+</svg>
